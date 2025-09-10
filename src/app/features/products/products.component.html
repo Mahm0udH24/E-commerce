@@ -1,0 +1,45 @@
+<section class="bg-gray-100 dark:bg-gray-900 py-16 border border-gray-400">
+  <div class="container mx-auto">
+    <h2
+      class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-emerald-500 to-teal-400 drop-shadow-lg tracking-wide text-center mb-8"
+    >
+      Products List
+    </h2>
+    <input
+      type="search"
+      placeholder="Search products, descriptions, brands, categories..."
+      [formControl]="searchControl"
+      class="input mb-4"
+    />
+
+    <div
+      class="main mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4"
+    >
+      @for (product of (productlist | search: searchTerm) | paginate: { id: 'foo', itemsPerPage:
+      pageSize, currentPage: p, totalItems: total }; track
+      product.id) {
+      <div class="flex">
+        <div class="card flex flex-col w-full h-full">
+          <app-card class="flex-1" [product]="product" />
+        </div>
+      </div>
+
+      }
+    </div>
+
+    @if ((productlist | search: searchTerm).length === 0) {
+      <div class="text-center text-gray-500 py-8">
+        No products match your search.
+      </div>
+    }
+  </div>
+
+  <DIV class="flex justify-center mt-8 text-xl">
+    <pagination-controls
+      class="my-pagination"
+      id="foo"
+      (pageChange)="getAllProductsData($event)"
+    >
+    </pagination-controls>
+  </DIV>
+</section>

@@ -1,0 +1,15 @@
+<section class="brands-page">
+  <div *ngIf="isLoading" class="state loading">Loading brands...</div>
+  <div *ngIf="isError && !isLoading" class="state error">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && !isError">
+    <div class="grid">
+      <div class="card" *ngFor="let brand of brands">
+        <div class="image-wrapper">
+          <img [src]="brand.image" [alt]="brand.name">
+        </div>
+        <h3 class="title">{{ brand.name }}</h3>
+      </div>
+    </div>
+  </div>
+</section>

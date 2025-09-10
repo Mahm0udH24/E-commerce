@@ -1,0 +1,15 @@
+<section class="categories-page">
+  <div *ngIf="isLoading" class="state loading">Loading categories...</div>
+  <div *ngIf="isError && !isLoading" class="state error">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && !isError">
+    <div class="grid">
+      <div class="card" *ngFor="let category of categories">
+        <div class="image-wrapper">
+          <img [src]="category.image" [alt]="category.name">
+        </div>
+        <h3 class="title">{{ category.name }}</h3>
+      </div>
+    </div>
+  </div>
+</section>

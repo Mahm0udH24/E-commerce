@@ -1,0 +1,79 @@
+<div class="container mx-auto p-6">
+  <h2 class="text-3xl font-extrabold mb-8 text-center text-gray-800">
+    🛒 Your Shopping Cart
+  </h2>
+
+  @if (cartDetails.products.length > 0) { @for (item of cartDetails.products;
+  track item.product._id) {
+  <div
+    class="flex flex-col md:flex-row items-center justify-between bg-white shadow-lg rounded-xl p-5 mb-6 border border-gray-100 transition hover:shadow-xl"
+  >
+    <!-- Product image + details -->
+    <div class="flex items-center space-x-5 w-full md:w-1/3 mb-4 md:mb-0">
+      <img
+        [src]="item.product.imageCover"
+        alt="{{ item.product.title }}"
+        class="w-24 h-24 object-cover rounded-lg border border-gray-200"
+      />
+      <div>
+        <h3 class="text-lg font-semibold text-gray-900">
+          {{ item.product.title }}
+        </h3>
+        <p class="text-sm text-gray-500">
+          {{ item.price }} <span class="text-emerald-600">EGP</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Quantity controls -->
+    <div class="flex items-center space-x-3">
+      <button
+        (click)="decreaseQuantity(item)"
+        class="w-9 h-9 flex items-center justify-center bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition"
+      >
+        <i class="fas fa-minus"></i>
+      </button>
+      <span class="font-bold text-lg text-gray-800 min-w-[20px] text-center">{{
+        item.count
+      }}</span>
+      <button
+        (click)="increaseQuantity(item)"
+        class="w-9 h-9 flex items-center justify-center bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition"
+      >
+        <i class="fas fa-plus"></i>
+      </button>
+    </div>
+
+    <!-- Item total price + remove button -->
+    <div class="flex items-center space-x-6">
+      <span class="font-semibold text-lg text-emerald-600"
+        >{{ item.price * item.count }} EGP</span
+      >
+      <button
+        (click)="removeProduct(item.product._id)"
+        class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition flex items-center gap-2"
+      >
+        <i class="fas fa-trash"></i> Remove
+      </button>
+    </div>
+  </div>
+  }
+
+  <!-- Cart total section -->
+  <div class="text-right mt-8 bg-gray-50 p-6 rounded-xl shadow">
+    <h3 class="text-2xl font-bold text-gray-800">
+      Total Price:
+      <span class="text-emerald-600">{{ cartDetails.totalCartPrice }} EGP</span>
+    </h3>
+    <button
+      [routerLink]="['/checkout', cartDetails._id]"
+      class="mt-4 px-6 py-3 bg-emerald-600 text-white rounded-lg shadow-md hover:bg-emerald-700 transition"
+    >
+      Proceed to Checkout
+    </button>
+  </div>
+  } @else {
+  <!-- Empty cart message -->
+  <p class="text-gray-500 text-center mt-12 text-lg">🛍 Your cart is empty</p>
+  }
+</div>

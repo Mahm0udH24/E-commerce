@@ -1,0 +1,37 @@
+<section class="orders-page p-4">
+  <div class="actions mb-4" *ngIf="!isLoading && !isError && orders.length">
+    <button class="clear-btn" (click)="clearOrders()">Clear Orders</button>
+  </div>
+  <div *ngIf="isLoading" class="p-3 rounded bg-gray-50">Loading your orders...</div>
+  <div *ngIf="isError && !isLoading" class="p-3 rounded bg-red-50 text-red-800">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && !isError">
+    <div *ngIf="!orders.length" class="p-3 rounded bg-yellow-50 text-yellow-800">No orders found.</div>
+
+    <div class="orders-grid">
+      <div class="order-card" *ngFor="let order of orders">
+        <div class="order-header">
+          <h3 class="order-id">Order #{{ order.id || order._id }}</h3>
+          <span class="order-status" [class.success]="order.isPaid">{{ order.isPaid ? 'Paid' : 'Unpaid' }}</span>
+        </div>
+
+        <div class="order-meta">
+          <div>Created: {{ order.createdAt | date:'medium' }}</div>
+          <div>Payment: {{ order.paymentMethodType }}</div>
+          <div>Total: {{ order.totalOrderPrice }}</div>
+        </div>
+
+        <div class="items">
+          <div class="item" *ngFor="let item of order.cartItems">
+            <img class="thumb" [src]="item.product?.imageCover" [alt]="item.product?.title">
+            <div class="info">
+              <div class="title">{{ item.product?.title }}</div>
+              <div class="qty">Qty: {{ item.count }}</div>
+              <div class="price">Price: {{ item.price }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

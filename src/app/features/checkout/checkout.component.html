@@ -1,0 +1,98 @@
+<section
+  class="bg-white p-10 my-14 md:w-2/3 lg:w-1/2 mx-auto shadow-2xl rounded-2xl border border-gray-100"
+>
+  <!-- Stepper -->
+  <div class="flex items-center justify-between mb-8">
+    <ng-container *ngFor="let s of [1, 2, 3, 4]">
+      <div
+        class="flex flex-col items-center"
+        [ngClass]="{ 'text-emerald-600': step >= s, 'text-gray-400': step < s }"
+      >
+        <div
+          class="w-10 h-10 flex items-center justify-center rounded-full font-bold shadow-md"
+          [ngClass]="{
+            'bg-emerald-600 text-white': step >= s,
+            'border-2 border-gray-300 text-gray-500': step < s
+          }"
+        >
+          {{ s }}
+        </div>
+        <span class="mt-2 text-sm font-semibold">
+          {{
+            s === 1
+              ? "Cart"
+              : s === 2
+              ? "Address"
+              : s === 3
+              ? "Payment"
+              : "Confirm"
+          }}
+        </span>
+      </div>
+
+      <!-- الخطوط بين الخطوات -->
+      <div
+        *ngIf="s < 4"
+        class="flex-1 h-1 mx-2"
+        [ngClass]="{ 'bg-emerald-500': step > s, 'bg-gray-300': step <= s }"
+      ></div>
+    </ng-container>
+  </div>
+
+  <!-- Title -->
+  <h1 class="text-center text-4xl font-bold my-6 text-emerald-600">
+    🛒 Checkout
+  </h1>
+
+  <!-- Form -->
+  <form [formGroup]="checkOutForm" (ngSubmit)="submitForm()" class="space-y-6">
+    <div *ngIf="!id" class="p-3 rounded bg-yellow-50 text-yellow-800">Missing cart id. Please return to cart and try again.</div>
+    <div *ngIf="submitError" class="p-3 rounded bg-red-50 text-red-800">{{ submitError }}</div>
+    <app-input
+      [element]="'text'"
+      [control]="checkOutForm.get('shippingAddress')?.get('details')"
+      [idInput]="'details'"
+      [labelInput]="'Address Details'"
+    >
+    </app-input>
+
+    <app-input
+      [element]="'input'"
+      [control]="checkOutForm.get('shippingAddress')?.get('phone')"
+      [idInput]="'phone'"
+      [labelInput]="'Phone Number'"
+      [typeInput]="'tel'"
+    >
+    </app-input>
+
+    <app-input
+      [element]="'text'"
+      [control]="checkOutForm.get('shippingAddress')?.get('city')"
+      [idInput]="'city'"
+      [labelInput]="'City'"
+    >
+    </app-input>
+
+    <!-- Payment Buttons -->
+    <div
+      class="flex flex-col md:flex-row items-center justify-between gap-4 pt-6"
+    >
+      <button
+        type="submit"
+        class="w-full md:w-1/2 px-6 py-3 text-white font-semibold bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-md transition-all duration-300 ease-in-out transform hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
+        [disabled]="checkOutForm.invalid || !id || isSubmitting"
+      >
+        {{ isSubmitting ? 'Processing...' : '💳 Pay by Visa' }}
+      </button>
+
+      <button
+        type="button"
+        class="w-full md:w-1/2 px-6 py-3 text-gray-800 font-semibold bg-gray-100 hover:bg-gray-200 rounded-xl shadow-md transition-all duration-300 ease-in-out transform hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
+        [disabled]="checkOutForm.invalid || !id || isSubmitting"
+        (click)="submitCash()"
+      >
+        {{ isSubmitting ? 'Processing...' : '💵 Pay by Cash' }}
+      </button>
+    </div>
+  </form>
+</section>

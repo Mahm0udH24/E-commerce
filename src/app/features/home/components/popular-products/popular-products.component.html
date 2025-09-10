@@ -1,0 +1,27 @@
+<section class="bg-gray-100 min-h-screen py-20 border-t border-gray-300">
+  <div class="container mx-auto px-6">
+    <!-- Title -->
+    <h2
+      class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-emerald-500 to-teal-400 drop-shadow-lg tracking-wide text-center mb-16"
+    >
+      Popular Products
+    </h2>
+
+    <!-- Product Grid -->
+    <div
+      class="main grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 justify-items-center"
+    >
+      @for (product of productlist.slice(0,12); track product.id) {
+      <div class="w-full max-w-xs">
+        <app-card
+          [product]="product"
+          class="block bg-white rounded-xl shadow-md hover:shadow-xl transform hover:-translate-y-2 transition duration-300"
+        />
+      </div>
+      }
+    </div>
+
+    <!-- Button -->
+    <div class="flex justify-center mt-16"></div>
+  </div>
+</section>

@@ -1,0 +1,167 @@
+<nav class="bg-white/80 backdrop-blur border-b border-gray-200 fixed top-0 left-0 right-0 z-50">
+  <div
+    class="max-w-7xl flex flex-wrap items-center justify-between mx-auto px-4 py-3"
+  >
+    <a class="flex items-center gap-2">
+      <img src="/images/freshcart-logo.svg" class="h-8" alt="FreshCart" />
+    </a>
+    <button
+      data-collapse-toggle="navbar-default"
+      type="button"
+      class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-600 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+      aria-controls="navbar-default"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="sr-only">Open main menu</span>
+      <svg
+        class="w-5 h-5"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 17 14"
+      >
+        <path
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M1 1h15M1 7h15M1 13h15"
+        />
+      </svg>
+    </button>
+    <div class="hidden grow w-full md:flex md:w-auto" id="navbar-default">
+      @if (islogin() == true) {
+      <ul
+        class="font-medium ms-4 flex flex-col p-4 md:p-0 mt-4 md:mt-0 md:flex-row md:space-x-4 rtl:space-x-reverse"
+      >
+        <li>
+          <a
+            routerLink="/home"
+            routerLinkActive="text-emerald-700"
+            class="block py-2 px-3 rounded-sm md:bg-transparent md:p-0 text-gray-700 hover:text-emerald-600 transition-colors duration-200 text-lg"
+            aria-current="page"
+            >Home</a
+          >
+        </li>
+
+        <li>
+          <a
+            routerLink="/products"
+            routerLinkActive="text-emerald-700"
+            class="block py-2 px-3 rounded-sm md:bg-transparent md:p-0 text-gray-700 hover:text-emerald-600 transition-colors duration-200 text-lg"
+            aria-current="page"
+            >Products</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/categories"
+            routerLinkActive="text-emerald-700"
+            class="block py-2 px-3 rounded-sm md:bg-transparent md:p-0 text-gray-700 hover:text-emerald-600 transition-colors duration-200 text-lg"
+            aria-current="page"
+            >Categories</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/brands"
+            routerLinkActive="text-emerald-700"
+            class="block py-2 px-3 rounded-sm md:bg-transparent md:p-0 text-gray-700 hover:text-emerald-600 transition-colors duration-200 text-lg"
+            aria-current="page"
+            >Brands</a
+          >
+        </li>
+      </ul>
+      }
+      <ul
+        class="font-medium ms-auto flex flex-col p-4 md:p-0 mt-4 md:mt-0 md:flex-row md:space-x-4 rtl:space-x-reverse"
+      >
+        <li class="flex items-center">
+          <button (click)="toggleDarkMode()" class="btn-outline px-3 py-2 rounded-md" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+          </button>
+        </li>
+        <li class="flex items-center space-x-2 text-gray-600">
+          <a
+            href="#"
+            class="block py-2 px-3 rounded-sm md:bg-transparent md:p-0 hover:text-pink-600 transition-colors duration-200 text-lg"
+            aria-current="page"
+          >
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a
+            href="#"
+            class="block py-2 px-3 rounded-sm md:bg-transparent md:p-0 hover:text-blue-800 transition-colors duration-200 text-lg"
+            aria-current="page"
+          >
+            <i class="fab fa-facebook"></i>
+          </a>
+          <a
+            href="#"
+            class="block py-2 px-3 rounded-sm md:bg-transparent md:p-0 hover:text-sky-500 transition-colors duration-200 text-lg"
+            aria-current="page"
+          >
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a
+            href="#"
+            class="block py-2 px-3 rounded-sm md:bg-transparent md:p-0 hover:text-blue-800 transition-colors duration-200 text-lg"
+            aria-current="page"
+          >
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a
+            href="#"
+            class="block py-2 px-3 rounded-sm md:bg-transparent md:p-0 hover:text-red-600 transition-colors duration-200 text-lg"
+            aria-current="page"
+          >
+            <i class="fab fa-youtube"></i>
+          </a>
+        </li>
+
+        @if (islogin()==false) {
+        <li>
+          <a
+            routerLink="/login"
+            routerLinkActive="text-emerald-700"
+            class="block py-2 px-3 rounded-sm md:bg-transparent md:p-0 text-gray-700 hover:text-emerald-600 transition-colors duration-200 text-lg"
+            aria-current="page"
+            >Login</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/register"
+            routerLinkActive="text-emerald-700"
+            class="block py-2 px-3 rounded-sm md:bg-transparent md:p-0 text-gray-700 hover:text-emerald-600 transition-colors duration-200 text-lg"
+            aria-current="page"
+            >Register</a
+          >
+        </li>
+        } @else {
+
+        <li>
+          <a
+            routerLink="/cart"
+            routerLinkActive="text-emerald-700"
+            class="block py-2 px-3 rounded-sm md:bg-transparent md:p-0 text-gray-700 hover:text-emerald-600 transition-colors duration-200 text-lg relative"
+            aria-current="page"
+            >
+            <i class="fas fa-cart-shopping text-2xl"></i>
+          </a>
+        </li>
+
+        <li>
+          <a
+            (click)="signOut()"
+            class="block py-2 px-3 cursor-pointer rounded-sm md:bg-transparent md:p-0 text-gray-700 hover:text-emerald-600 transition-colors duration-200 text-lg"
+            aria-current="page"
+            >SignOut</a
+          >
+        </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>
