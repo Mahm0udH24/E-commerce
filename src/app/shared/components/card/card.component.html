@@ -7,8 +7,21 @@
   }
   
   <!-- Wishlist Button -->
-  <button class="absolute top-3 right-3 z-10 p-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full text-gray-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 hover:bg-white dark:hover:bg-gray-800 transition-all duration-300 shadow-lg">
-    <i class="far fa-heart text-lg hover:fas"></i>
+  <button 
+    (click)="toggleWishlist()"
+    [disabled]="isTogglingWishlist()"
+    class="absolute top-3 right-3 z-10 p-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full hover:bg-white dark:hover:bg-gray-800 transition-all duration-300 shadow-lg"
+    [class.text-red-500]="isInWishlist()"
+    [class.text-gray-600]="!isInWishlist()"
+    [class.dark:text-red-400]="isInWishlist()"
+    [class.dark:text-gray-300]="!isInWishlist()"
+    [title]="isInWishlist() ? 'Remove from wishlist' : 'Add to wishlist'"
+  >
+    @if (isTogglingWishlist()) {
+      <i class="fas fa-spinner animate-spin text-lg"></i>
+    } @else {
+      <i [class]="'text-lg transition-all duration-300 ' + (isInWishlist() ? 'fas fa-heart scale-110' : 'far fa-heart hover:scale-110')"></i>
+    }
   </button>
 
   <div [routerLink]="['/details', product.id, product.slug]" class="cursor-pointer">

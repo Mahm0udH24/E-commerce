@@ -155,6 +155,23 @@
 
         <li>
           <a
+            routerLink="/wishlist"
+            routerLinkActive="text-emerald-700 dark:text-emerald-400"
+            class="relative inline-flex items-center p-3 text-gray-700 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-all duration-300"
+            aria-current="page"
+            title="Wishlist"
+            >
+            <i class="fas fa-heart text-2xl hover:scale-110 transition-transform duration-300"></i>
+            @if (wishlistItemCount() > 0) {
+              <span class="absolute -top-1 -right-1 bg-emerald-500 text-white text-xs font-bold rounded-full h-6 w-6 flex items-center justify-center animate-pulse shadow-lg">
+                {{ wishlistItemCount() > 99 ? '99+' : wishlistItemCount() }}
+              </span>
+            }
+          </a>
+        </li>
+
+        <li>
+          <a
             routerLink="/cart"
             routerLinkActive="text-emerald-700 dark:text-emerald-400"
             class="relative inline-flex items-center p-3 text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 rounded-lg transition-all duration-300"

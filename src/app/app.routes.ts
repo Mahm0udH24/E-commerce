@@ -41,6 +41,7 @@ export const routes: Routes = [
       { path: 'products', loadComponent: () => import('./features/products/products.component').then(m => m.ProductsComponent), title: 'Products Page' },
       { path: 'brands', loadComponent: () => import('./features/brands/brands.component').then(m => m.BrandsComponent), title: 'Brands Page' },
       { path: 'categories', loadComponent: () => import('./features/categories/categories.component').then(m => m.CategoriesComponent), title: 'Categories Page' },
+      { path: 'wishlist', loadComponent: () => import('./features/wishlist/wishlist.component').then(m => m.WishlistComponent), title: 'Wishlist Page' },
       { path: 'allorders', component: AllorderComponent, title: 'allorders Page' },
       {
         path: 'details/:id/:slug',

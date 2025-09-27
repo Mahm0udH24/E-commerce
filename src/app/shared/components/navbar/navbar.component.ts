@@ -4,6 +4,7 @@ import { initFlowbite } from 'flowbite';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/auth/services/auth.service';
 import { CartService } from '../card/servies/cart.service';
+import { WishlistService } from '../../../core/services/wishlist/wishlist.service';
 
 @Component({
   selector: 'app-navbar',
@@ -17,6 +18,7 @@ export class NavbarComponent implements OnInit {
 
   private readonly authService = inject(AuthService)
   private readonly cartService = inject(CartService)
+  private readonly wishlistService = inject(WishlistService)
 
   readonly islogin = input.required<boolean>();
   
@@ -25,6 +27,9 @@ export class NavbarComponent implements OnInit {
   
   // Cart item count from service
   cartItemCount = computed(() => this.cartService.cartItemCount());
+  
+  // Wishlist item count from service
+  wishlistItemCount = computed(() => this.wishlistService.wishlistItemCount());
 
 
   ngOnInit(): void {
@@ -35,9 +40,10 @@ export class NavbarComponent implements OnInit {
     // Initialize theme
     this.initializeTheme();
     
-    // Initialize cart count if user is logged in
+    // Initialize cart and wishlist count if user is logged in
     if (this.islogin()) {
       this.cartService.initializeCartCount();
+      this.wishlistService.initializeWishlist();
     }
   }
   
@@ -57,8 +63,9 @@ export class NavbarComponent implements OnInit {
 
 
   signOut():void{
-    // Reset cart count on logout
+    // Reset cart and wishlist count on logout
     this.cartService.resetCartCount();
+    this.wishlistService.resetWishlist();
     this.authService.logOut();
   }
 
