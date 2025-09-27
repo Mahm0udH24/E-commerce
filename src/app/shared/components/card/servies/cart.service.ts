@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { CookieService } from 'ngx-cookie-service';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { environment } from '../../../../../environments/environment.development';
 import { CartResponse, CheckoutResponse } from '../../../../features/cart/models/cart.interface';
 
@@ -11,15 +11,32 @@ import { CartResponse, CheckoutResponse } from '../../../../features/cart/models
 export class CartService {
   private readonly httpClient = inject(HttpClient);
   private readonly cookieService = inject(CookieService);
+  
+  // Cart item count signal for reactive updates
+  cartItemCount = signal<number>(0);
 
   getLoggedUserCart(): Observable<CartResponse> {
-    return this.httpClient.get<CartResponse>(environment.baseUrl + 'cart');
+    return this.httpClient.get<CartResponse>(environment.baseUrl + 'cart').pipe(
+      tap(response => {
+        if (response.data?.products) {
+          const totalItems = response.data.products.reduce((sum, product) => sum + product.count, 0);
+          this.cartItemCount.set(totalItems);
+        }
+      })
+    );
   }
 
   addToCart(id: string): Observable<CartResponse> {
     return this.httpClient.post<CartResponse>(
       environment.baseUrl + 'cart',
       { productId: id }
+    ).pipe(
+      tap(response => {
+        if (response.data?.products) {
+          const totalItems = response.data.products.reduce((sum, product) => sum + product.count, 0);
+          this.cartItemCount.set(totalItems);
+        }
+      })
     );
   }
 
@@ -30,12 +47,28 @@ export class CartService {
       {
         headers: { token: this.cookieService.get('token') }
       }
+    ).pipe(
+      tap(response => {
+        if (response.data?.products) {
+          const totalItems = response.data.products.reduce((sum, product) => sum + product.count, 0);
+          this.cartItemCount.set(totalItems);
+        }
+      })
     );
   }
 
   removeProductFromCart(id: string): Observable<CartResponse> {
     return this.httpClient.delete<CartResponse>(
       environment.baseUrl + `cart/${id}`
+    ).pipe(
+      tap(response => {
+        if (response.data?.products) {
+          const totalItems = response.data.products.reduce((sum, product) => sum + product.count, 0);
+          this.cartItemCount.set(totalItems);
+        } else {
+          this.cartItemCount.set(0);
+        }
+      })
     );
   }
 
@@ -52,5 +85,22 @@ export class CartService {
       environment.baseUrl + `orders/${id}`,
       data
     );
+  }
+  
+  // Initialize cart count on app start
+  initializeCartCount(): void {
+    if (this.cookieService.check('token')) {
+      this.getLoggedUserCart().subscribe({
+        next: () => {}, // Count is updated in tap operator
+        error: () => this.cartItemCount.set(0)
+      });
+    } else {
+      this.cartItemCount.set(0);
+    }
+  }
+  
+  // Reset cart count (e.g., on logout)
+  resetCartCount(): void {
+    this.cartItemCount.set(0);
   }
 }

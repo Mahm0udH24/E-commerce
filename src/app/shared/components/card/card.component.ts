@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, signal } from '@angular/core';
 import { Product } from '../../../core/models/product.interface';
 import { RouterLink } from '@angular/router';
 import { CartService } from './servies/cart.service';
@@ -15,29 +15,67 @@ export class CardComponent {
   @Input() product: Product = {} as Product;
 
   private readonly toastrService = inject(ToastrService)
-
   private readonly cartService = inject(CartService);
-
+  
+  // Loading state for add to cart button
+  isAddingToCart = signal<boolean>(false);
+  
+  // Image loading state
+  imageLoaded = signal<boolean>(false);
+  imageError = signal<boolean>(false);
 
   addProductToCart(id: string): void {
-  this.cartService.addToCart(id).subscribe({
-    next: (res: any) => {
-      console.log(res);
-
-      if (res.status === "success") {
-        this.toastrService.success(
-          'Product added to cart successfully',
-          'Success'
+    if (this.isAddingToCart()) return; // Prevent double clicks
+    
+    this.isAddingToCart.set(true);
+    
+    this.cartService.addToCart(id).subscribe({
+      next: (res: any) => {
+        this.isAddingToCart.set(false);
+        
+        if (res.status === "success") {
+          this.toastrService.success(
+            `${this.product.title.split(" ", 3).join(" ")} added to cart!`,
+            '🛒 Success',
+            {
+              timeOut: 3000,
+              progressBar: true,
+              positionClass: 'toast-bottom-right'
+            }
+          );
+        }
+      },
+      error: (error: any) => {
+        this.isAddingToCart.set(false);
+        console.error('Cart error:', error);
+        
+        const errorMessage = error.error?.message || 'Failed to add product to cart';
+        this.toastrService.error(
+          errorMessage,
+          '❌ Error',
+          {
+            timeOut: 5000,
+            progressBar: true,
+            positionClass: 'toast-bottom-right'
+          }
         );
       }
-    },
-    error: (error: any) => {
-      console.log(error);
-      this.toastrService.error(
-        'Failed to add product to cart',
-        'Error'
-      );
+    });
+  }
+  
+  onImageLoad(): void {
+    this.imageLoaded.set(true);
+  }
+  
+  onImageError(): void {
+    this.imageError.set(true);
+  }
+  
+  // Get discount percentage if available
+  get discountPercentage(): number {
+    if (this.product.priceAfterDiscount && this.product.priceAfterDiscount < this.product.price) {
+      return Math.round(((this.product.price - this.product.priceAfterDiscount) / this.product.price) * 100);
     }
-  });
-}
+    return 0;
+  }
 }
