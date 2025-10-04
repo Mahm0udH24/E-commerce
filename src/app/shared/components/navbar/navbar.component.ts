@@ -1,14 +1,16 @@
-import { Component, inject, input, OnInit, signal, computed } from '@angular/core';
+import { Component, inject, input, OnInit, signal, computed, HostListener } from '@angular/core';
 import { FlowbiteService } from '../../../core/services/flowbite.service';
 import { initFlowbite } from 'flowbite';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { AuthService } from '../../../core/auth/services/auth.service';
+import { AuthService, User } from '../../../core/auth/services/auth.service';
 import { CartService } from '../card/servies/cart.service';
 import { WishlistService } from '../../../core/services/wishlist/wishlist.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink , RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, CommonModule, FormsModule],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css'
 })
@@ -24,6 +26,16 @@ export class NavbarComponent implements OnInit {
   
   // Dark mode state
   isDarkMode = signal<boolean>(false);
+  
+  // Mobile menu state
+  isMobileMenuOpen = signal<boolean>(false);
+  
+  // Search state
+  searchQuery = signal<string>('');
+  isSearchFocused = signal<boolean>(false);
+  
+  // Current user
+  currentUser = computed(() => this.authService.getCurrentUser());
   
   // Cart item count from service
   cartItemCount = computed(() => this.cartService.cartItemCount());
@@ -75,4 +87,48 @@ export class NavbarComponent implements OnInit {
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }
 
+  toggleMobileMenu(): void {
+    this.isMobileMenuOpen.set(!this.isMobileMenuOpen());
+  }
+
+  closeMobileMenu(): void {
+    this.isMobileMenuOpen.set(false);
+  }
+
+  onSearchFocus(): void {
+    this.isSearchFocused.set(true);
+  }
+
+  onSearchBlur(): void {
+    this.isSearchFocused.set(false);
+  }
+
+  onSearchInput(event: Event): void {
+    const target = event.target as HTMLInputElement;
+    this.searchQuery.set(target.value);
+  }
+
+  onSearchSubmit(event: Event): void {
+    event.preventDefault();
+    if (this.searchQuery().trim()) {
+      // Navigate to search results
+      console.log('Searching for:', this.searchQuery());
+      // TODO: Implement search navigation
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event): void {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.mobile-menu') && !target.closest('.mobile-menu-button')) {
+      this.closeMobileMenu();
+    }
+  }
+
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    if (window.innerWidth >= 768) {
+      this.closeMobileMenu();
+    }
+  }
 }

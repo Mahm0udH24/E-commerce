@@ -1,46 +1,73 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { SkeletonComponent } from './skeleton.component';
 
 @Component({
   selector: 'app-product-card-skeleton',
-  imports: [SkeletonComponent],
+  standalone: true,
+  imports: [CommonModule, SkeletonComponent],
   template: `
-    <div class="card animate-pulse">
-      <!-- Product Image Skeleton -->
-      <app-skeleton 
-        height="200px" 
-        additionalClasses="aspect-[4/3] rounded-xl mb-4"
-      ></app-skeleton>
+    <div class="card-product p-4 space-y-4">
+      <!-- Image skeleton -->
+      <div class="relative">
+        <app-skeleton 
+          width="100%" 
+          height="200px" 
+          borderRadius="12px"
+          containerClass="w-full">
+        </app-skeleton>
+      </div>
       
-      <!-- Content Area -->
+      <!-- Content skeleton -->
       <div class="space-y-3">
-        <!-- Category Badge -->
+        <!-- Title skeleton -->
         <app-skeleton 
-          width="60px" 
-          height="24px" 
-          additionalClasses="rounded-full"
-        ></app-skeleton>
+          width="80%" 
+          height="20px" 
+          borderRadius="4px">
+        </app-skeleton>
         
-        <!-- Product Title -->
+        <!-- Description skeleton -->
         <div class="space-y-2">
-          <app-skeleton height="20px" width="90%"></app-skeleton>
-          <app-skeleton height="20px" width="70%"></app-skeleton>
+          <app-skeleton 
+            width="100%" 
+            height="16px" 
+            borderRadius="4px">
+          </app-skeleton>
+          <app-skeleton 
+            width="60%" 
+            height="16px" 
+            borderRadius="4px">
+          </app-skeleton>
         </div>
         
-        <!-- Price and Rating -->
+        <!-- Price and rating skeleton -->
         <div class="flex justify-between items-center">
-          <app-skeleton width="80px" height="24px"></app-skeleton>
-          <app-skeleton width="60px" height="20px"></app-skeleton>
+          <app-skeleton 
+            width="80px" 
+            height="24px" 
+            borderRadius="4px">
+          </app-skeleton>
+          <app-skeleton 
+            width="60px" 
+            height="16px" 
+            borderRadius="4px">
+          </app-skeleton>
         </div>
         
-        <!-- Button -->
+        <!-- Button skeleton -->
         <app-skeleton 
+          width="100%" 
           height="40px" 
-          additionalClasses="rounded-xl mt-4"
-        ></app-skeleton>
+          borderRadius="8px">
+        </app-skeleton>
       </div>
     </div>
   `,
-  standalone: true
+  styles: [`
+    .card-product {
+      @apply bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700;
+    }
+  `]
 })
 export class ProductCardSkeletonComponent {}
