@@ -31,7 +31,7 @@ export class ResetPasswordComponent {
     this.msgError = '';
     this.isSubmitting = true;
     const { newPassword } = this.form.value;
-    this.authService.resetPassword(this.email, newPassword).subscribe({
+    this.authService.resetPassword({ email: this.email, newPassword }).subscribe({
       next: () => {
         this.isSubmitting = false;
         this.router.navigate(['/login']);

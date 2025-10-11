@@ -4,9 +4,20 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:prod": "ng serve --configuration production",
     "build": "ng build",
+    "build:prod": "ng build --configuration production",
+    "build:stats": "ng build --configuration production --stats-json",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:ci": "ng test --browsers ChromeHeadless --watch=false --code-coverage",
+    "test:coverage": "ng test --code-coverage",
+    "e2e": "ng e2e",
+    "lint": "ng lint",
+    "analyze": "ng build --configuration production --stats-json && npx webpack-bundle-analyzer dist/e-commerce/stats.json",
+    "serve:ssr": "node dist/e-commerce/server/server.js",
+    "build:ssr": "ng build && ng run e-commerce:server",
+    "prerender": "ng run e-commerce:prerender"
   },
   "private": true,
   "dependencies": {
@@ -18,6 +29,7 @@
     "@angular/platform-browser": "^20.0.0",
     "@angular/platform-browser-dynamic": "^20.0.0",
     "@angular/router": "^20.0.0",
+    "@angular/service-worker": "^20.3.4",
     "@fortawesome/fontawesome-free": "^6.5.2",
     "flowbite": "^3.1.2",
     "jwt-decode": "^4.0.0",
@@ -34,6 +46,7 @@
     "@angular-devkit/build-angular": "^20.0.0",
     "@angular/cli": "^20.0.0",
     "@angular/compiler-cli": "^20.0.0",
+    "@angular/language-service": "^20.3.4",
     "@tailwindcss/postcss": "^4.1.13",
     "@types/jasmine": "~5.1.0",
     "jasmine-core": "~5.1.1",
@@ -43,6 +56,7 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "tailwindcss": "^4.1.13",
-    "typescript": "~5.8.0"
+    "typescript": "~5.8.0",
+    "webpack-bundle-analyzer": "^4.10.2"
   }
 }

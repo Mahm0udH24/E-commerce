@@ -67,7 +67,7 @@ submitForm(){
     this.subscription.unsubscribe();
 
     this.isLoading=true;
-   this.subscription = this.authServic.rejisterForm(this.rejesterForm.value).subscribe({
+    this.subscription = this.authServic.register(this.rejesterForm.value).subscribe({
   next: (res) => {
     console.log(res);
     if(res.message==='success'){

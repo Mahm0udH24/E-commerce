@@ -51,7 +51,7 @@ submitForm(){
     this.subscription.unsubscribe();
 
     this.isLoading=true;
-   this.subscription = this.authServic.loginForm(this.loginForm.value).subscribe({
+    this.subscription = this.authServic.login(this.loginForm.value).subscribe({
   next: (res) => {
     console.log(res);
     if(res.message==='success'){

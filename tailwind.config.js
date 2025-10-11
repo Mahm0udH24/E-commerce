@@ -7,6 +7,9 @@ module.exports = {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
       // Custom animations
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
