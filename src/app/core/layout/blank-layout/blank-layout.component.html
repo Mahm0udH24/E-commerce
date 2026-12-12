@@ -1,2 +1,4 @@
-<app-navbar [islogin]="true" />
-<div style="padding-top: 64px;"><router-outlet /></div>
+<app-navbar [islogin]="isLoggedIn" />
+<main class="min-h-[60vh]">
+  <router-outlet />
+</main>

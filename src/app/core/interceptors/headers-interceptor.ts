@@ -5,7 +5,7 @@ import { CookieService } from 'ngx-cookie-service';
 export const headersInterceptor: HttpInterceptorFn = (req, next) => {
   const cookieService = inject(CookieService);
 
-  if (cookieService.check('token')) {
+  if (!!cookieService.get('token')) {
     if (req.url.includes('cart') || req.url.includes('wishlist') || req.url.includes('orders')) {
       req = req.clone({
         setHeaders: {

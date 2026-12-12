@@ -21,6 +21,7 @@ export interface ProductElement {
 export interface ProductProduct {
   subcategory:    Brand[];
   _id:            string;
+  slug?:          string;
   title:          string;
   quantity:       number;
   imageCover:     string;

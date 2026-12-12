@@ -1,201 +1,90 @@
-# 🛒 E-Commerce Store
+# FreshCart — Angular e-commerce front end
 
-A modern, professional e-commerce application built with Angular 20, featuring a clean architecture, responsive design, and excellent user experience.
+A full store front end built with **Angular 20**, TypeScript and Tailwind CSS: catalogue with
+search and pagination, product details, wishlist, cart, checkout and order history. It talks to
+a live REST API and is deployed as a static site on GitHub Pages.
 
-## ✨ Features
+**Live demo:** https://mahm0udh24.github.io/E-commerce/
 
-### 🛍️ Core E-Commerce Features
-- **Product Catalog** - Browse products with advanced filtering and search
-- **Shopping Cart** - Add, remove, and manage items with real-time updates
-- **Wishlist** - Save favorite products for later
-- **User Authentication** - Secure login, registration, and password reset
-- **Order Management** - Track and manage orders
-- **Checkout Process** - Streamlined checkout with validation
+Demo account (created for this demo, safe to use):
 
-### 🎨 UI/UX Features
-- **Responsive Design** - Mobile-first approach with Tailwind CSS
-- **Dark Mode** - Toggle between light and dark themes
-- **Loading States** - Professional skeleton loaders and spinners
-- **Animations** - Smooth transitions and micro-interactions
-- **Accessibility** - WCAG compliant with screen reader support
+```
+email:    demo@freshcart.dev
+password: Demo12345
+```
 
-### ⚡ Performance & PWA
-- **Progressive Web App** - Installable with offline capabilities
-- **Image Optimization** - Lazy loading and responsive images
-- **Lazy Loading** - Route-based code splitting
-- **Caching** - Smart caching strategies
-- **Performance Monitoring** - Built-in performance tracking
+> The demo is a portfolio project, not a real shop. No payment is taken and no order is fulfilled.
 
-### 🔧 Developer Experience
-- **TypeScript** - Full type safety throughout the application
-- **Angular Signals** - Modern reactive state management
-- **Standalone Components** - Tree-shakable and modular architecture
-- **Error Handling** - Comprehensive error management
-- **Form Validation** - Robust form validation with user-friendly messages
+## What it does
 
-## 🚀 Getting Started
+- **Catalogue** — 50+ products from the API, server-side search, pagination, loading states.
+- **Product page** — gallery, rating, stock, description, add to cart, save to wishlist.
+- **Cart** — quantity control, line totals, order summary.
+- **Checkout** — delivery address form with validation, card or cash on delivery.
+- **Orders** — order history with payment status.
+- **Auth** — register, log in, forgot password, reset code, reset password.
+- **UI** — responsive layout, dark mode, accessible focus states, PWA manifest and service worker.
 
-### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn
-- Angular CLI (v20 or higher)
+## Tech stack
 
-### Installation
+| Layer | Choice |
+| --- | --- |
+| Framework | Angular 20, standalone components, signals |
+| Styling | Tailwind CSS 4 with a small design system in `src/styles.css` |
+| State | Angular signals plus RxJS for HTTP |
+| HTTP | `HttpClient` with functional interceptors (token, errors, loading, performance) |
+| Build | Angular CLI, static output, deployed to GitHub Pages |
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd e-commerce
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-   ```bash
-   npm start
-   ```
-
-4. **Open your browser**
-   Navigate to `http://localhost:4200/`
-
-### Available Scripts
+## Run it locally
 
 ```bash
-# Development
-npm start              # Start development server
-npm run build          # Build for production
-npm run watch          # Build and watch for changes
-npm run test           # Run unit tests
-npm run e2e            # Run end-to-end tests
-
-# Code Generation
-ng generate component  # Generate new component
-ng generate service    # Generate new service
-ng generate guard      # Generate new guard
+npm install
+npm start          # http://localhost:4200
+npm run build      # production build into dist/e-commerce/browser
 ```
 
-## 🏗️ Architecture
+Node 20+ is required. `npm install` works from the committed lockfile.
 
-### Project Structure
+## Project layout
+
 ```
-src/
-├── app/
-│   ├── core/                 # Core functionality
-│   │   ├── auth/            # Authentication
-│   │   ├── guards/          # Route guards
-│   │   ├── interceptors/    # HTTP interceptors
-│   │   ├── services/        # Core services
-│   │   └── models/          # TypeScript interfaces
-│   ├── features/            # Feature modules
-│   │   ├── home/           # Home page
-│   │   ├── products/       # Product listing
-│   │   ├── cart/           # Shopping cart
-│   │   └── checkout/       # Checkout process
-│   └── shared/             # Shared components
-│       ├── components/     # Reusable components
-│       ├── directives/     # Custom directives
-│       └── pipes/          # Custom pipes
-├── environments/            # Environment configurations
-└── styles.css              # Global styles
+src/app/
+  core/            auth, guards, interceptors, models, services
+  features/        home, products, details, cart, checkout, orders, wishlist, brands, categories
+  shared/          navbar, footer, product card, form input, pipes
+src/styles.css     design tokens and shared component classes
 ```
 
-### Key Services
-- **AuthService** - User authentication and session management
-- **ErrorHandlerService** - Centralized error handling
-- **LoadingService** - Loading state management
-- **ValidationService** - Form validation utilities
-- **AccessibilityService** - Accessibility features
-- **ImageOptimizationService** - Image optimization and lazy loading
+## How it is built (please read)
 
-## 🎨 Styling
+This project started as a training exercise on the Route Academy e-commerce API and was then
+reworked as a portfolio piece. To be clear about what is mine:
 
-The application uses **Tailwind CSS** with custom components and utilities:
+- **Mine:** all Angular application code — components, routing, guards, interceptors, services,
+  the design system, the layout, the cart and checkout flows, error and loading handling.
+- **Not mine:** the backend. The product, category, brand, cart, order and auth endpoints are the
+  public Route Academy teaching API (`ecommerce.routemisr.com`). I consume it; I did not build it.
+  Anything the API does server-side — JWT issuing, order persistence, stock checks — is the API's,
+  not this repository's.
 
-- **Design System** - Consistent color palette and typography
-- **Responsive Breakpoints** - Mobile-first responsive design
-- **Dark Mode** - Complete dark theme support
-- **Accessibility** - High contrast and reduced motion support
-- **Custom Components** - Reusable UI components
+There is no Docker setup and no automated test suite in this repository. The earlier README claimed
+both; it was wrong, and those claims are removed rather than faked.
 
-## 🔒 Security
+## Deploy
 
-- **JWT Authentication** - Secure token-based authentication
-- **HTTP Interceptors** - Automatic token attachment and error handling
-- **Input Validation** - Client and server-side validation
-- **XSS Protection** - Built-in Angular security features
-- **CSRF Protection** - Cross-site request forgery protection
+The site is a static build published from the `gh-pages` branch:
 
-## 📱 PWA Features
-
-- **Offline Support** - Service worker for offline functionality
-- **App Manifest** - Installable web app
-- **Push Notifications** - Real-time updates
-- **Background Sync** - Sync data when connection is restored
-
-## ♿ Accessibility
-
-- **WCAG 2.1 AA Compliant** - Meets accessibility standards
-- **Screen Reader Support** - Full screen reader compatibility
-- **Keyboard Navigation** - Complete keyboard accessibility
-- **High Contrast Mode** - Support for high contrast displays
-- **Reduced Motion** - Respects user motion preferences
-
-## 🧪 Testing
-
-The application includes comprehensive testing:
-
-- **Unit Tests** - Component and service testing with Jasmine/Karma
-- **Integration Tests** - Feature testing
-- **E2E Tests** - End-to-end testing
-- **Accessibility Tests** - Automated accessibility testing
-
-## 📦 Deployment
-
-### Production Build
 ```bash
-npm run build
+npm run build -- --base-href /E-commerce/
+cp dist/e-commerce/browser/index.html dist/e-commerce/browser/404.html   # SPA fallback
 ```
 
-### Environment Configuration
-Configure your environment variables in:
-- `src/environments/environment.ts` (production)
-- `src/environments/environment.development.ts` (development)
+## Roadmap
 
-### Docker Support
-```bash
-# Build Docker image
-docker build -t e-commerce-app .
+- Card payments through an Egyptian gateway (Paymob or Kashier) in test mode, with cash on
+  delivery kept alongside it.
+- Order confirmation screen and richer order statuses.
 
-# Run container
-docker run -p 4200:80 e-commerce-app
-```
+## License
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- [Angular](https://angular.io/) - The web framework
-- [Tailwind CSS](https://tailwindcss.com/) - CSS framework
-- [Flowbite](https://flowbite.com/) - Component library
-- [Font Awesome](https://fontawesome.com/) - Icons
-
-## 📞 Support
-
-For support, email support@ecommerce-store.com or create an issue in the repository.
-
----
-
-**Built with ❤️ using Angular 20**
+MIT — see [LICENSE](LICENSE).

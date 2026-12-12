@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { OrdersService } from '../../core/services/orders/orders.service';
@@ -6,7 +7,7 @@ import { AuthService } from '../../core/auth/services/auth.service';
 @Component({
   selector: 'app-allorder',
   standalone: true,
-  imports: [CommonModule, NgIf, NgFor],
+  imports: [CommonModule, NgIf, NgFor, RouterLink],
   templateUrl: './allorder.component.html',
   styleUrl: './allorder.component.css'
 })

@@ -1,15 +1,37 @@
-<section class="categories-page">
-  <div *ngIf="isLoading" class="state loading">Loading categories...</div>
-  <div *ngIf="isError && !isLoading" class="state error">{{ errorMessage }}</div>
+<section class="bg-white dark:bg-slate-950">
+  <div class="shell py-10 md:py-14">
+    <span class="eyebrow"><i class="fas fa-layer-group"></i> Departments</span>
+    <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">All categories</h1>
+    <p class="mt-2 max-w-xl text-sm text-slate-500 dark:text-slate-400">
+      Every department in the FreshCart catalogue.
+    </p>
 
-  <div *ngIf="!isLoading && !isError">
-    <div class="grid">
-      <div class="card" *ngFor="let category of categories">
-        <div class="image-wrapper">
-          <img [src]="category.image" [alt]="category.name">
+    <div *ngIf="isLoading" class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <div *ngFor="let s of [1,2,3,4,5,6]" class="skeleton h-40 rounded-2xl"></div>
+    </div>
+
+    <div *ngIf="isError && !isLoading" class="mt-8 rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-700">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!isLoading && !isError" class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <a
+        *ngFor="let category of categories"
+        routerLink="/products"
+        class="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div class="aspect-square overflow-hidden bg-slate-50 dark:bg-slate-800">
+          <img
+            [src]="category.image"
+            [alt]="category.name"
+            loading="lazy"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
         </div>
-        <h3 class="title">{{ category.name }}</h3>
-      </div>
+        <div class="p-3 text-center">
+          <p class="m-0 truncate text-sm font-semibold text-slate-900 dark:text-white">{{ category.name }}</p>
+        </div>
+      </a>
     </div>
   </div>
 </section>

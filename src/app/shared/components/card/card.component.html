@@ -1,117 +1,98 @@
-<div class="card-product animate-fade-in hover-card relative">
-  <!-- Discount Badge -->
-  @if (discountPercentage > 0) {
-    <div class="absolute top-3 left-3 z-10 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold shadow-lg">
-      -{{ discountPercentage }}%
-    </div>
-  }
-  
-  <!-- Wishlist Button -->
-  <button 
-    (click)="toggleWishlist()"
-    [disabled]="isTogglingWishlist()"
-    class="absolute top-3 right-3 z-10 p-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full hover:bg-white dark:hover:bg-gray-800 transition-all duration-300 shadow-lg"
-    [class.text-red-500]="isInWishlist()"
-    [class.text-gray-600]="!isInWishlist()"
-    [class.dark:text-red-400]="isInWishlist()"
-    [class.dark:text-gray-300]="!isInWishlist()"
-    [title]="isInWishlist() ? 'Remove from wishlist' : 'Add to wishlist'"
-  >
-    @if (isTogglingWishlist()) {
-      <i class="fas fa-spinner animate-spin text-lg"></i>
-    } @else {
-      <i [class]="'text-lg transition-all duration-300 ' + (isInWishlist() ? 'fas fa-heart scale-110' : 'far fa-heart hover:scale-110')"></i>
+<article
+  class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+>
+  <div class="relative">
+    <a [routerLink]="['/details', product.id, product.slug]" class="block">
+      <div class="aspect-square overflow-hidden bg-slate-50 dark:bg-slate-800">
+        @if (imageError()) {
+          <div class="flex h-full w-full items-center justify-center text-slate-300">
+            <i class="fas fa-image text-3xl"></i>
+          </div>
+        } @else {
+          <img
+            [src]="product.imageCover"
+            [alt]="product.title"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            (load)="onImageLoad()"
+            (error)="onImageError()"
+          />
+        }
+      </div>
+    </a>
+
+    @if (discountPercentage > 0) {
+      <span class="absolute left-3 top-3 rounded-full bg-rose-500 px-2 py-1 text-[11px] font-bold text-white shadow-sm">
+        -{{ discountPercentage }}%
+      </span>
     }
-  </button>
 
-  <div [routerLink]="['/details', product.id, product.slug]" class="cursor-pointer">
-    <div class="aspect-[4/3] overflow-hidden relative">
-      <!-- Image Loading Placeholder -->
-      @if (!imageLoaded() && !imageError()) {
-        <div class="w-full h-full bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200 dark:from-gray-700 dark:via-gray-600 dark:to-gray-700 loading-pulse">
-          <div class="flex items-center justify-center h-full">
-            <i class="fas fa-image text-4xl text-gray-400 dark:text-gray-500"></i>
-          </div>
-        </div>
-      }
-      
-      <!-- Error State -->
-      @if (imageError()) {
-        <div class="w-full h-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
-          <div class="text-center text-gray-500 dark:text-gray-400">
-            <i class="fas fa-image-slash text-3xl mb-2"></i>
-            <p class="text-sm">Image not available</p>
-          </div>
-        </div>
-      } @else {
-        <img
-          [src]="product.imageCover"
-          [class]="'w-full h-full object-cover transform hover:scale-110 transition-all duration-500 ' + (imageLoaded() ? 'opacity-100' : 'opacity-0')"
-          [alt]="product.title"
-          loading="lazy"
-          decoding="async"
-          (load)="onImageLoad()"
-          (error)="onImageError()"
-          sizes="(min-width: 1280px) 220px, (min-width: 1024px) 200px, (min-width: 768px) 33vw, 50vw"
-        />
-      }
-      
-      <!-- Overlay on hover -->
-      <div class="card-overlay absolute inset-0 bg-black/0 transition-all duration-300"></div>
-    </div>
-
-    <div class="p-4">
-      <!-- Category Badge -->
-      <div class="mb-3">
-        <span class="badge">{{ product.category.name }}</span>
-      </div>
-
-      <!-- Product Title -->
-      <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors duration-300" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-        {{ product.title.split(" ", 4).join(" ") }}
-      </h4>
-      
-      <!-- Price and Rating -->
-      <div class="flex justify-between items-center mb-3">
-        <div class="flex flex-col">
-          @if (product.priceAfterDiscount && product.priceAfterDiscount < product.price) {
-            <div class="flex items-center gap-2">
-              <span class="text-lg font-bold text-emerald-600 dark:text-emerald-400">
-                {{ product.priceAfterDiscount }} <span class="text-sm">EGP</span>
-              </span>
-              <span class="text-sm text-gray-500 line-through">
-                {{ product.price }} EGP
-              </span>
-            </div>
-          } @else {
-            <span class="text-lg font-bold text-emerald-600 dark:text-emerald-400">
-              {{ product.price }} <span class="text-sm">EGP</span>
-            </span>
-          }
-        </div>
-        
-        <div class="flex items-center gap-1 bg-yellow-50 dark:bg-yellow-900/20 px-2 py-1 rounded-lg">
-          <i class="fas fa-star text-yellow-500 text-sm"></i>
-          <span class="text-sm font-semibold text-yellow-700 dark:text-yellow-300">{{ product.ratingsAverage }}</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  <!-- Add to Cart Button -->
-  <div class="p-4 pt-0">
     <button
-      (click)="addProductToCart(product.id)"
-      [disabled]="isAddingToCart()"
-      class="w-full btn flex items-center justify-center gap-2"
+      type="button"
+      (click)="toggleWishlist()"
+      [disabled]="isTogglingWishlist()"
+      class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-slate-200/70 bg-white/90 text-slate-500 shadow-sm backdrop-blur transition-colors hover:text-rose-600 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-300"
+      [class.text-rose-600]="isInWishlist()"
+      [attr.aria-label]="isInWishlist() ? 'Remove from wishlist' : 'Add to wishlist'"
     >
-      @if (isAddingToCart()) {
-        <i class="fas fa-spinner animate-spin"></i>
-        <span>Adding...</span>
+      @if (isTogglingWishlist()) {
+        <i class="fas fa-spinner animate-spin text-sm"></i>
+      } @else if (isInWishlist()) {
+        <i class="fas fa-heart text-sm"></i>
       } @else {
-        <i class="fas fa-cart-plus hover:scale-110 transition-transform duration-200"></i>
-        <span>Add To Cart</span>
+        <i class="far fa-heart text-sm"></i>
       }
     </button>
   </div>
-</div>
+
+  <div class="flex flex-1 flex-col p-4">
+    <p class="m-0 truncate text-[11px] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+      {{ product.category.name }}
+    </p>
+
+    <a
+      [routerLink]="['/details', product.id, product.slug]"
+      class="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-slate-900 hover:text-emerald-700 dark:text-white dark:hover:text-emerald-400"
+      style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;"
+    >
+      {{ product.title }}
+    </a>
+
+    <div class="mt-2 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+      <i class="fas fa-star text-amber-400"></i>
+      <span class="font-semibold text-slate-700 dark:text-slate-200">{{ product.ratingsAverage }}</span>
+      <span>({{ product.ratingsQuantity }})</span>
+    </div>
+
+    <div class="mt-auto pt-3">
+      @if (product.priceAfterDiscount && product.priceAfterDiscount < product.price) {
+        <div class="flex items-baseline gap-2">
+          <span class="price text-lg font-bold text-slate-900 dark:text-white">
+            {{ product.priceAfterDiscount }} <span class="text-xs font-semibold text-slate-500">EGP</span>
+          </span>
+          <span class="price text-xs text-slate-400 line-through">{{ product.price }} EGP</span>
+        </div>
+      } @else {
+        <span class="price text-lg font-bold text-slate-900 dark:text-white">
+          {{ product.price }} <span class="text-xs font-semibold text-slate-500">EGP</span>
+        </span>
+      }
+
+      <button
+        type="button"
+        (click)="addProductToCart(product.id)"
+        [disabled]="isAddingToCart()"
+        class="btn btn-primary btn-sm mt-3 w-full"
+      >
+        @if (isAddingToCart()) {
+          <i class="fas fa-spinner animate-spin"></i>
+          Adding...
+        } @else {
+          <i class="fas fa-bag-shopping"></i>
+          Add to cart
+        }
+      </button>
+    </div>
+  </div>
+</article>

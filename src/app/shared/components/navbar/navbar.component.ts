@@ -1,7 +1,7 @@
 import { Component, inject, input, OnInit, signal, computed, HostListener } from '@angular/core';
 import { FlowbiteService } from '../../../core/services/flowbite.service';
 import { initFlowbite } from 'flowbite';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService, User } from '../../../core/auth/services/auth.service';
 import { CartService } from '../card/servies/cart.service';
 import { WishlistService } from '../../../core/services/wishlist/wishlist.service';
@@ -21,6 +21,7 @@ export class NavbarComponent implements OnInit {
   private readonly authService = inject(AuthService)
   private readonly cartService = inject(CartService)
   private readonly wishlistService = inject(WishlistService)
+  private readonly router = inject(Router)
 
   readonly islogin = input.required<boolean>();
   
@@ -73,6 +74,12 @@ export class NavbarComponent implements OnInit {
     }
   }
 
+
+  goSearch(): void {
+    const q = this.searchQuery().trim();
+    this.isMobileMenuOpen.set(false);
+    this.router.navigate(['/products'], { queryParams: q ? { keyword: q } : {} });
+  }
 
   signOut():void{
     // Reset cart and wishlist count on logout

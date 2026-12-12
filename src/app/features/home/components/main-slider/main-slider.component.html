@@ -1,25 +1,109 @@
-<section class="py-2">
-  <owl-carousel-o [options]="mainOptions">
-    <ng-template carouselSlide>
-      <img src="/images/img1.avif" class="high= [12.5rem]" alt="" />
-    </ng-template>
+<section class="relative overflow-hidden bg-slate-950 text-white">
+  <div
+    class="pointer-events-none absolute inset-0"
+    style="background:
+      radial-gradient(60% 80% at 15% 10%, rgba(16,185,129,.35) 0%, rgba(15,23,42,0) 60%),
+      radial-gradient(50% 70% at 85% 20%, rgba(45,212,191,.22) 0%, rgba(15,23,42,0) 65%),
+      linear-gradient(160deg, #050b16 0%, #0b1220 55%, #0f172a 100%);"
+  ></div>
 
-    <ng-template carouselSlide>
-      <img src="/images/img2.avif" class="high= [12.5rem]" alt="" />
-    </ng-template>
+  <div class="shell relative grid items-center gap-12 py-16 md:grid-cols-2 md:py-24">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-emerald-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        FreshCart · online grocery
+      </span>
 
-    <ng-template carouselSlide>
-      <img src="/images/img3.avif" class="high= [12.5rem]" alt="" />
-    </ng-template>
+      <h1 class="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        Everyday essentials,
+        <span class="text-emerald-400">delivered</span> to your door.
+      </h1>
 
-    <ng-template carouselSlide>
-      <img src="/images/img4.avif" class="high= [12.5rem]" alt="" />
-    </ng-template>
-    <ng-template carouselSlide>
-      <img src="/images/img5.avif" class="high= [12.5rem]" alt="" />
-    </ng-template>
-    <ng-template carouselSlide>
-      <img src="/images/img6.avif" class="high= [12.5rem]" alt="" />
-    </ng-template>
-  </owl-carousel-o>
+      <p class="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
+        Thousands of products across groceries, electronics, fashion and more. Browse by
+        category, save what you like, and check out in a few clicks.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a routerLink="/products" class="btn btn-primary px-6 py-3 text-base">
+          Shop all products
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a routerLink="/categories" class="btn px-6 py-3 text-base border border-white/20 bg-white/5 text-white hover:bg-white/10">
+          Browse categories
+        </a>
+      </div>
+
+      <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-6">
+        <div>
+          <dt class="text-xs uppercase tracking-wide text-slate-400">Products</dt>
+          <dd class="m-0 text-xl font-bold text-white">10k+</dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-wide text-slate-400">Brands</dt>
+          <dd class="m-0 text-xl font-bold text-white">40+</dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-wide text-slate-400">Delivery</dt>
+          <dd class="m-0 text-xl font-bold text-white">Same day</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="relative">
+      <div class="absolute -inset-4 rounded-[2rem] bg-emerald-500/10 blur-2xl"></div>
+      <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-2xl">
+        <img
+          src="images/slider-image-1.jpeg"
+          alt="FreshCart store"
+          class="h-[22rem] w-full object-cover sm:h-[26rem]"
+        />
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 to-transparent p-5">
+          <p class="m-0 flex items-center gap-2 text-sm font-semibold text-white">
+            <i class="fas fa-bolt text-amber-300"></i>
+            Free delivery over EGP 500
+          </p>
+        </div>
+      </div>
+
+      <div class="absolute -left-4 top-6 hidden rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-3 shadow-xl backdrop-blur sm:block">
+        <p class="m-0 text-xs uppercase tracking-wide text-slate-400">Rated</p>
+        <p class="m-0 flex items-center gap-1 text-lg font-bold text-white">
+          4.8 <i class="fas fa-star text-sm text-amber-300"></i>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+  <div class="shell grid gap-4 py-6 sm:grid-cols-3">
+    <div class="flex items-center gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
+        <i class="fas fa-truck-fast"></i>
+      </span>
+      <div>
+        <p class="m-0 text-sm font-semibold text-slate-900 dark:text-white">Fast delivery</p>
+        <p class="m-0 text-xs text-slate-500 dark:text-slate-400">Same-day in Cairo and Giza</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
+        <i class="fas fa-shield-halved"></i>
+      </span>
+      <div>
+        <p class="m-0 text-sm font-semibold text-slate-900 dark:text-white">Secure checkout</p>
+        <p class="m-0 text-xs text-slate-500 dark:text-slate-400">Card or cash on delivery</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
+        <i class="fas fa-rotate-left"></i>
+      </span>
+      <div>
+        <p class="m-0 text-sm font-semibold text-slate-900 dark:text-white">Easy returns</p>
+        <p class="m-0 text-xs text-slate-500 dark:text-slate-400">14 days, no questions asked</p>
+      </div>
+    </div>
+  </div>
 </section>

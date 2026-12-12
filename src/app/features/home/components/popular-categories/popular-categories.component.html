@@ -1,24 +1,38 @@
-<SECtion class="py-2">
-  <div class="container mx-auto px-6">
-    <h2
-      class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-emerald-500 to-teal-400 drop-shadow-lg tracking-wide text-center mb-8"
-    >
-      Popular Categories
-    </h2>
-    <owl-carousel-o [options]="categoriesOptions">
-      @for (cateogry of categoriesList; track cateogry._id) {
-      <ng-template carouselSlide [id]="cateogry._id">
-        <div class="border-green-500 border-2 p-4 rounded-lg">
-          <img
-            [src]="cateogry.image"
-            [alt]="cateogry.name"
-            class="w-full h-48 object-cover rounded-lg mb-4"
-          />
+<section class="section">
+  <div class="shell">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="eyebrow"><i class="fas fa-layer-group"></i> Shop by category</span>
+        <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Find what you need</h2>
+        <p class="mt-2 max-w-xl text-sm text-slate-500 dark:text-slate-400">
+          Browse the catalogue by department, from fresh groceries to electronics.
+        </p>
+      </div>
+      <a routerLink="/categories" class="btn btn-secondary btn-sm">
+        All categories
+        <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
 
-          <h3>{{ cateogry.name }}</h3>
-        </div>
-      </ng-template>
+    <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      @for (category of categoriesList.slice(0, 6); track category._id) {
+        <a
+          routerLink="/products"
+          class="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+        >
+          <div class="aspect-square overflow-hidden bg-slate-50 dark:bg-slate-800">
+            <img
+              [src]="category.image"
+              [alt]="category.name"
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+          <div class="p-3 text-center">
+            <p class="m-0 truncate text-sm font-semibold text-slate-900 dark:text-white">{{ category.name }}</p>
+          </div>
+        </a>
       }
-    </owl-carousel-o>
+    </div>
   </div>
-</SECtion>
+</section>

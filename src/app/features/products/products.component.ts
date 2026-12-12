@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { CardComponent } from "../../shared/components/card/card.component";
 import { ProductsService } from '../../core/services/products/products.service';
 import { Product } from '../../core/models/product.interface';
@@ -16,7 +17,8 @@ import { debounceTime, distinctUntilChanged, startWith } from 'rxjs/operators';
 })
 export class ProductsComponent {
   private readonly productsService = inject(ProductsService);
-  private readonly ngxSpinnerService = inject(NgxSpinnerService );
+  private readonly ngxSpinnerService = inject(NgxSpinnerService);
+  private readonly activatedRoute = inject(ActivatedRoute);
 
   productlist:Product[]=[];
 
@@ -28,6 +30,12 @@ p!:number
 total!:number
 
   ngOnInit(): void {
+
+    const initialKeyword = this.activatedRoute.snapshot.queryParamMap.get('keyword') ?? '';
+    if (initialKeyword) {
+      this.searchControl.setValue(initialKeyword, { emitEvent: false });
+      this.searchTerm = initialKeyword;
+    }
 
     this.getAllProductsData();
 

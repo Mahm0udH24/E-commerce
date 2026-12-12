@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { CookieService } from 'ngx-cookie-service';
 import { NavbarComponent } from "../../../shared/components/navbar/navbar.component";
 import { RouterOutlet } from '@angular/router';
-
 
 @Component({
   selector: 'app-blank-layout',
@@ -10,5 +10,6 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './blank-layout.component.css'
 })
 export class BlankLayoutComponent {
-
+  private readonly cookieService = inject(CookieService);
+  readonly isLoggedIn = !!this.cookieService.get('token');
 }

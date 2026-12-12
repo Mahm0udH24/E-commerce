@@ -1,34 +1,65 @@
-<footer class="bg-gray-200 py-10">
-  <div class="w-11/12 mx-auto">
-    <h2 class="m-0 text-2xl">Get The FreshCart App</h2>
-    <p class="text-gray-500 text-sm">
-      We Will Send You a Link, Open it on Your Phone to download the app
-    </p>
-
-    <div class="flex items-center gap-3 text-nowrap">
-      <input
-        type="text"
-        class="w-full rounded-lg border-gray-300"
-        placeholder="Email"
-      />
-      <button class="btn-main">Share App Link</button>
+<footer class="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+  <div class="shell grid gap-10 py-14 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <img src="images/freshcart-logo.svg" class="h-7 w-auto dark:brightness-150" alt="FreshCart" />
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+        A portfolio e-commerce front end: Angular 20, TypeScript, Tailwind CSS and a typed
+        service layer talking to a live REST API. Built to show the full browse, cart and
+        checkout journey.
+      </p>
+      <div class="mt-5 flex items-center gap-2">
+        <a href="#" class="grid h-9 w-9 place-items-center rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-900 dark:text-slate-300" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="grid h-9 w-9 place-items-center rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-900 dark:text-slate-300" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="grid h-9 w-9 place-items-center rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-900 dark:text-slate-300" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="grid h-9 w-9 place-items-center rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-900 dark:text-slate-300" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      </div>
     </div>
 
-    <hr />
+    <div class="md:col-span-2">
+      <h3 class="text-sm font-bold text-slate-900 dark:text-white">Shop</h3>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a routerLink="/products" class="text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400">All products</a></li>
+        <li><a routerLink="/categories" class="text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400">Categories</a></li>
+        <li><a routerLink="/brands" class="text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400">Brands</a></li>
+        <li><a routerLink="/cart" class="text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400">Cart</a></li>
+      </ul>
+    </div>
 
-    <div class="pay-details md:flex justify-between items-center my-5">
-      <div class="flex items-center gap-2">
-        <h3 class="text-sm m-0">Payment partners</h3>
-        <img src="/images/amazon-pay.png" width="50px" alt="" />
-        <img src="/images/American-Express-Color.png" width="50px" alt="" />
-        <img src="/images/paypal.png" width="50px" alt="" />
-        <img src="/images/mastercard.webp" width="50px" alt="" />
+    <div class="md:col-span-2">
+      <h3 class="text-sm font-bold text-slate-900 dark:text-white">Account</h3>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a routerLink="/login" class="text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400">Log in</a></li>
+        <li><a routerLink="/register" class="text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400">Create account</a></li>
+        <li><a routerLink="/wishlist" class="text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400">Wishlist</a></li>
+        <li><a routerLink="/allorders" class="text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400">My orders</a></li>
+      </ul>
+    </div>
+
+    <div class="md:col-span-3">
+      <h3 class="text-sm font-bold text-slate-900 dark:text-white">Get the app</h3>
+      <p class="mt-4 text-sm text-slate-500 dark:text-slate-400">
+        We will send you a link to download the FreshCart app.
+      </p>
+      <form class="mt-4 flex items-center gap-2" (ngSubmit)="$event.preventDefault()">
+        <input type="email" class="field py-2.5 text-sm" placeholder="you@example.com" aria-label="Email address" />
+        <button type="submit" class="btn btn-primary btn-sm whitespace-nowrap">Send link</button>
+      </form>
+      <div class="mt-4 flex items-center gap-3">
+        <img src="images/get-google-play.png" class="h-9 w-auto" alt="Get it on Google Play" />
+        <img src="images/get-apple-store.png" class="h-9 w-auto" alt="Download on the App Store" />
       </div>
+    </div>
+  </div>
 
-      <div class="flex items-center gap-2">
-        <h3 class="h6 m-0">Get Deliveries with FreshCart</h3>
-        <img src="/images/get-google-play.png" width="100px" alt="" />
-        <img src="/images/get-apple-store.png" width="100px" alt="" />
+  <div class="border-t border-slate-200 dark:border-slate-800">
+    <div class="shell flex flex-col items-center justify-between gap-4 py-6 text-xs text-slate-500 md:flex-row dark:text-slate-400">
+      <p class="m-0">© {{ year }} FreshCart demo. Built with Angular 20 and Tailwind CSS.</p>
+      <div class="flex items-center gap-3">
+        <span class="font-semibold text-slate-600 dark:text-slate-300">Payment partners</span>
+        <img src="images/amazon-pay.png" class="h-5 w-auto" alt="Amazon Pay" />
+        <img src="images/American-Express-Color.png" class="h-5 w-auto" alt="American Express" />
+        <img src="images/paypal.png" class="h-5 w-auto" alt="PayPal" />
+        <img src="images/mastercard.webp" class="h-5 w-auto" alt="Mastercard" />
       </div>
     </div>
   </div>

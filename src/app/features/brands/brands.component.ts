@@ -1,11 +1,12 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule, NgFor, NgIf } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { BrandsService } from '../../core/services/brands/brands.service';
 import { Brand } from '../../core/models/brand.interface';
 
 @Component({
   selector: 'app-brands',
-  imports: [CommonModule, NgIf, NgFor],
+  imports: [CommonModule, NgIf, NgFor, RouterLink],
   templateUrl: './brands.component.html',
   styleUrl: './brands.component.css'
 })

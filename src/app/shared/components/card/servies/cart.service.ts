@@ -89,7 +89,7 @@ export class CartService {
   
   // Initialize cart count on app start
   initializeCartCount(): void {
-    if (this.cookieService.check('token')) {
+    if (!!this.cookieService.get('token')) {
       this.getLoggedUserCart().subscribe({
         next: () => {}, // Count is updated in tap operator
         error: () => this.cartItemCount.set(0)

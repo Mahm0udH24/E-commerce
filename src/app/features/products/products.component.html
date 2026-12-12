@@ -1,45 +1,59 @@
-<section class="bg-gray-100 dark:bg-gray-900 py-16 border border-gray-400">
-  <div class="container mx-auto">
-    <h2
-      class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-emerald-500 to-teal-400 drop-shadow-lg tracking-wide text-center mb-8"
-    >
-      Products List
-    </h2>
-    <input
-      type="search"
-      placeholder="Search products, descriptions, brands, categories..."
-      [formControl]="searchControl"
-      class="input mb-4"
-    />
-
-    <div
-      class="main mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4"
-    >
-      @for (product of (productlist | search: searchTerm) | paginate: { id: 'foo', itemsPerPage:
-      pageSize, currentPage: p, totalItems: total }; track
-      product.id) {
-      <div class="flex">
-        <div class="card flex flex-col w-full h-full">
-          <app-card class="flex-1" [product]="product" />
-        </div>
+<section class="bg-white dark:bg-slate-950">
+  <div class="shell py-10 md:py-14">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="eyebrow"><i class="fas fa-store"></i> Catalogue</span>
+        <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">All products</h1>
+        <p class="mt-2 max-w-xl text-sm text-slate-500 dark:text-slate-400">
+          Search by product name, brand or category. Prices are in Egyptian pounds.
+        </p>
       </div>
 
-      }
+      <div class="w-full max-w-sm">
+        <div class="relative">
+          <i class="fas fa-magnifying-glass pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-slate-400"></i>
+          <input
+            type="search"
+            placeholder="Search products, brands, categories"
+            [formControl]="searchControl"
+            class="field pl-10"
+            aria-label="Search products"
+          />
+        </div>
+      </div>
     </div>
 
-    @if ((productlist | search: searchTerm).length === 0) {
-      <div class="text-center text-gray-500 py-8">
-        No products match your search.
+    <div class="mt-6 flex items-center justify-between border-t border-slate-200 pt-4 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+      <p class="m-0">
+        @if (searchTerm) {
+          Results for <span class="font-semibold text-slate-900 dark:text-white">"{{ searchTerm }}"</span>
+        } @else {
+          Showing the full catalogue
+        }
+      </p>
+      <p class="m-0">{{ total }} products</p>
+    </div>
+
+    @if ((productlist | search: searchTerm).length > 0) {
+      <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        @for (product of (productlist | search: searchTerm) | paginate: { id: 'foo', itemsPerPage: pageSize, currentPage: p, totalItems: total }; track product.id) {
+          <app-card [product]="product" />
+        }
+      </div>
+
+      <div class="mt-10 flex justify-center">
+        <pagination-controls
+          class="my-pagination"
+          id="foo"
+          (pageChange)="getAllProductsData($event)"
+        ></pagination-controls>
+      </div>
+    } @else {
+      <div class="mt-10 rounded-2xl border border-dashed border-slate-300 p-12 text-center dark:border-slate-700">
+        <i class="fas fa-box-open text-3xl text-slate-300"></i>
+        <p class="mt-3 text-base font-semibold text-slate-900 dark:text-white">No products match your search</p>
+        <p class="mt-1 text-sm text-slate-500">Try a different keyword or clear the search.</p>
       </div>
     }
   </div>
-
-  <DIV class="flex justify-center mt-8 text-xl">
-    <pagination-controls
-      class="my-pagination"
-      id="foo"
-      (pageChange)="getAllProductsData($event)"
-    >
-    </pagination-controls>
-  </DIV>
 </section>

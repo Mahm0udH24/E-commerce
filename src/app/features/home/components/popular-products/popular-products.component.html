@@ -1,27 +1,23 @@
-<section class="bg-gray-100 min-h-screen py-20 border-t border-gray-300">
-  <div class="container mx-auto px-6">
-    <!-- Title -->
-    <h2
-      class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-emerald-500 to-teal-400 drop-shadow-lg tracking-wide text-center mb-16"
-    >
-      Popular Products
-    </h2>
-
-    <!-- Product Grid -->
-    <div
-      class="main grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 justify-items-center"
-    >
-      @for (product of productlist.slice(0,12); track product.id) {
-      <div class="w-full max-w-xs">
-        <app-card
-          [product]="product"
-          class="block bg-white rounded-xl shadow-md hover:shadow-xl transform hover:-translate-y-2 transition duration-300"
-        />
+<section class="section bg-slate-50/80 dark:bg-slate-950">
+  <div class="shell">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="eyebrow"><i class="fas fa-fire"></i> Trending now</span>
+        <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Popular products</h2>
+        <p class="mt-2 max-w-xl text-sm text-slate-500 dark:text-slate-400">
+          The products customers reach for most, refreshed straight from the catalogue.
+        </p>
       </div>
-      }
+      <a routerLink="/products" class="btn btn-secondary btn-sm">
+        View all products
+        <i class="fas fa-arrow-right"></i>
+      </a>
     </div>
 
-    <!-- Button -->
-    <div class="flex justify-center mt-16"></div>
+    <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      @for (product of productlist.slice(0, 10); track product.id) {
+        <app-card [product]="product" />
+      }
+    </div>
   </div>
 </section>

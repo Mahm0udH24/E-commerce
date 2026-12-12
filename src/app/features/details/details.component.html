@@ -1,117 +1,140 @@
-<section class="py-2 bg-gray-50">
-  <div class="container mx-auto px-4">
-    <!-- Title -->
-    <h1 class="text-center text-4xl font-extrabold mb-12 text-gray-800">
-      Product Details
-    </h1>
+<section class="bg-white dark:bg-slate-950">
+  <div class="shell py-8 md:py-12">
+    <nav class="mb-6 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
+      <a routerLink="/home" class="hover:text-emerald-700">Home</a>
+      <i class="fas fa-chevron-right text-[9px]"></i>
+      <a routerLink="/products" class="hover:text-emerald-700">Products</a>
+      @if (productDetails.category) {
+        <i class="fas fa-chevron-right text-[9px]"></i>
+        <span class="truncate">{{ productDetails.category.name }}</span>
+      }
+    </nav>
 
-    <div
-      class="grid lg:grid-cols-12 gap-10 bg-white p-6 lg:p-8 rounded-2xl shadow-lg"
-    >
-      <!-- Product Image -->
-      <div class="lg:col-span-5">
-        <div class="relative aspect-square overflow-hidden rounded-xl bg-gray-100">
-          @if (productDetails.imageCover) {
-            <img
-              [src]="productDetails.imageCover"
-              alt="{{ productDetails.title }}"
-              class="w-full h-full object-cover transform hover:scale-105 transition duration-500"
-              loading="lazy"
-            />
-          } @else {
-            <div class="w-full h-full flex items-center justify-center text-gray-400">
-              <i class="fas fa-image text-6xl"></i>
-            </div>
-          }
-          
-          <!-- Discount Badge -->
-          @if (productDetails.priceAfterDiscount && productDetails.priceAfterDiscount < productDetails.price) {
-            <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
-              -{{ getDiscountPercentage() }}% OFF
-            </div>
-          }
-        </div>
-      </div>
-
-      <!-- Product Info -->
-      <div class="lg:col-span-7 space-y-6">
-        <h2 class="text-3xl font-bold text-gray-900">
-          {{ productDetails.title }}
-        </h2>
-
-        <p class="text-gray-600 leading-relaxed">
-          {{ productDetails.description }}
-        </p>
-
-        <span
-          class="inline-block px-4 py-1 text-sm rounded-full bg-indigo-100 text-indigo-600 font-medium"
-        >
-          {{ productDetails.category.name }}
-        </span>
-
-        <!-- Price & Rating -->
-        <div
-          class="flex justify-between items-center pt-4 border-t border-gray-200"
-        >
-          <div class="flex items-center gap-3">
-            @if (productDetails.priceAfterDiscount && productDetails.priceAfterDiscount < productDetails.price) {
-              <div class="flex flex-col">
-                <span class="text-3xl font-extrabold text-green-600">
-                  {{ productDetails.priceAfterDiscount }} <span class="text-xl">EGP</span>
-                </span>
-                <span class="text-lg text-gray-500 line-through">
-                  {{ productDetails.price }} EGP
-                </span>
-              </div>
+    <div class="grid gap-8 lg:grid-cols-12 lg:gap-12">
+      <!-- Gallery -->
+      <div class="lg:col-span-6">
+        <div class="relative overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
+          <div class="aspect-square">
+            @if (productDetails.imageCover) {
+              <img
+                [src]="productDetails.imageCover"
+                [alt]="productDetails.title"
+                class="h-full w-full object-cover"
+              />
             } @else {
-              <span class="text-3xl font-extrabold text-green-600">
-                {{ productDetails.price }} <span class="text-xl">EGP</span>
-              </span>
+              <div class="flex h-full w-full items-center justify-center text-slate-300">
+                <i class="fas fa-image text-5xl"></i>
+              </div>
             }
           </div>
-
-          <span class="flex items-center gap-2 text-yellow-500 text-lg">
-            <i class="fas fa-star"></i>
-            <span class="font-semibold">{{
-              productDetails.ratingsAverage
-            }}</span>
-          </span>
+          @if (productDetails.priceAfterDiscount && productDetails.priceAfterDiscount < productDetails.price) {
+            <span class="absolute left-4 top-4 rounded-full bg-rose-500 px-3 py-1 text-xs font-bold text-white shadow">
+              -{{ getDiscountPercentage() }}% off
+            </span>
+          }
         </div>
 
-        <!-- Action Buttons -->
-        <div class="flex gap-4 pt-6">
+        @if (productDetails.images && productDetails.images.length > 1) {
+          <div class="mt-3 grid grid-cols-5 gap-3">
+            @for (img of productDetails.images.slice(0, 5); track img) {
+              <div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
+                <img [src]="img" [alt]="productDetails.title" class="aspect-square w-full object-cover" />
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Info -->
+      <div class="lg:col-span-6">
+        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-400">
+          {{ productDetails.category?.name }}
+        </p>
+        <h1 class="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">{{ productDetails.title }}</h1>
+
+        <div class="mt-3 flex flex-wrap items-center gap-4 text-sm">
+          <span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+            <i class="fas fa-star text-amber-400"></i>
+            <span class="font-semibold text-slate-900 dark:text-white">{{ productDetails.ratingsAverage }}</span>
+            <span class="text-slate-400">({{ productDetails.ratingsQuantity }} ratings)</span>
+          </span>
+          <span class="text-slate-300">|</span>
+          <span class="text-slate-600 dark:text-slate-300">{{ productDetails.sold }} sold</span>
+          @if (productDetails.brand?.name) {
+            <span class="text-slate-300">|</span>
+            <span class="text-slate-600 dark:text-slate-300">Brand: {{ productDetails.brand?.name }}</span>
+          }
+        </div>
+
+        <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900">
+          @if (productDetails.priceAfterDiscount && productDetails.priceAfterDiscount < productDetails.price) {
+            <div class="flex items-baseline gap-3">
+              <span class="price text-3xl font-extrabold text-slate-900 dark:text-white">
+                {{ productDetails.priceAfterDiscount }} <span class="text-base font-semibold text-slate-500">EGP</span>
+              </span>
+              <span class="price text-base text-slate-400 line-through">{{ productDetails.price }} EGP</span>
+            </div>
+          } @else {
+            <span class="price text-3xl font-extrabold text-slate-900 dark:text-white">
+              {{ productDetails.price }} <span class="text-base font-semibold text-slate-500">EGP</span>
+            </span>
+          }
+          <p class="mt-2 mb-0 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <i class="fas fa-circle-check text-emerald-600"></i>
+            @if (productDetails.quantity > 0) {
+              In stock ({{ productDetails.quantity }} available)
+            } @else {
+              Out of stock
+            }
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
           <button
+            type="button"
             (click)="addToCart()"
             [disabled]="isAddingToCart()"
-            class="flex-1 px-6 py-3 bg-indigo-600 text-white rounded-xl shadow hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition flex items-center justify-center gap-2"
+            class="btn btn-primary flex-1 px-6 py-3 text-base"
           >
             @if (isAddingToCart()) {
               <i class="fas fa-spinner animate-spin"></i>
-              <span>Adding...</span>
+              Adding...
             } @else {
-              <i class="fas fa-cart-plus"></i>
-              <span>Add To Cart</span>
+              <i class="fas fa-bag-shopping"></i>
+              Add to cart
             }
           </button>
-          
+
           <button
+            type="button"
             (click)="toggleWishlist()"
             [disabled]="isTogglingWishlist()"
-            [class]="'px-4 py-3 rounded-xl shadow transition flex items-center justify-center ' + 
-              (isInWishlist() ? 
-                'bg-red-100 text-red-600 hover:bg-red-200' : 
-                'bg-gray-100 text-gray-600 hover:bg-gray-200')"
-            title="Add to Wishlist"
+            class="btn btn-secondary px-5 py-3 text-base"
+            [attr.aria-label]="isInWishlist() ? 'Remove from wishlist' : 'Save to wishlist'"
           >
             @if (isTogglingWishlist()) {
               <i class="fas fa-spinner animate-spin"></i>
             } @else if (isInWishlist()) {
-              <i class="fas fa-heart text-lg"></i>
+              <i class="fas fa-heart text-rose-600"></i>
             } @else {
-              <i class="far fa-heart text-lg"></i>
+              <i class="far fa-heart"></i>
             }
+            <span class="hidden sm:inline">{{ isInWishlist() ? 'Saved' : 'Save' }}</span>
           </button>
         </div>
+
+        <div class="mt-8 border-t border-slate-200 pt-6 dark:border-slate-800">
+          <h2 class="text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">Description</h2>
+          <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            {{ productDetails.description }}
+          </p>
+        </div>
+
+        <ul class="mt-6 grid gap-3 text-sm text-slate-600 sm:grid-cols-3 dark:text-slate-300">
+          <li class="flex items-center gap-2"><i class="fas fa-truck-fast text-emerald-600"></i> Free over EGP 500</li>
+          <li class="flex items-center gap-2"><i class="fas fa-rotate-left text-emerald-600"></i> 14-day returns</li>
+          <li class="flex items-center gap-2"><i class="fas fa-lock text-emerald-600"></i> Secure checkout</li>
+        </ul>
       </div>
     </div>
   </div>

@@ -3,14 +3,14 @@ import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, Validator
 import { AuthService } from '../services/auth.service';
 
 
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { Subscription } from 'rxjs';
 import {InputComponent } from '../../../shared/components/input/input.component';
 
 @Component({
   selector: 'app-rejester',
-  imports: [ReactiveFormsModule, InputComponent],
+  imports: [ReactiveFormsModule, InputComponent, RouterLink],
   templateUrl: './rejester.component.html',
   styleUrl: './rejester.component.css'
 })
