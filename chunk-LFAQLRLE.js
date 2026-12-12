@@ -1,0 +1,1 @@
+var e={production:!0,baseUrl:"https://ecommerce.routemisr.com/api/v1/",appName:"E-Commerce Store",version:"1.0.0",apiTimeout:3e4,enableLogging:!1,paymob:{enabled:!1,baseUrl:"https://accept.paymob.com/api",apiKey:"",integrationId:"",iframeId:""},features:{wishlist:!0,cart:!0,reviews:!0,darkMode:!0}};export{e as a};

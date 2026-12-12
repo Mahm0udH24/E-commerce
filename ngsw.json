@@ -1,0 +1,156 @@
+{
+  "configVersion": 1,
+  "timestamp": 1797066001925,
+  "index": "/E-commerce/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/E-commerce/chunk-27GGRV5H.js",
+        "/E-commerce/chunk-4CLCTAJ7.js",
+        "/E-commerce/chunk-4NUJ2GPD.js",
+        "/E-commerce/chunk-CB4T72DM.js",
+        "/E-commerce/chunk-DAJL6YW4.js",
+        "/E-commerce/chunk-FBYABTKW.js",
+        "/E-commerce/chunk-FYC36DY6.js",
+        "/E-commerce/chunk-GI4H7WC7.js",
+        "/E-commerce/chunk-I25B6CIZ.js",
+        "/E-commerce/chunk-KECEMNIX.js",
+        "/E-commerce/chunk-KV475ZU4.js",
+        "/E-commerce/chunk-KVCCP5O3.js",
+        "/E-commerce/chunk-LFAQLRLE.js",
+        "/E-commerce/chunk-N52SHHMC.js",
+        "/E-commerce/chunk-POUEFXQ3.js",
+        "/E-commerce/chunk-QFZ4AOS7.js",
+        "/E-commerce/chunk-QN42XDZY.js",
+        "/E-commerce/chunk-QPN4RVII.js",
+        "/E-commerce/chunk-RPHOY667.js",
+        "/E-commerce/chunk-TDJVCFA4.js",
+        "/E-commerce/chunk-UKFLEXK6.js",
+        "/E-commerce/chunk-UM5UWORL.js",
+        "/E-commerce/chunk-VFVGFIQX.js",
+        "/E-commerce/chunk-VHKTQPLQ.js",
+        "/E-commerce/chunk-VLLZMJZF.js",
+        "/E-commerce/chunk-WG3AXEBM.js",
+        "/E-commerce/chunk-WM3IMCLR.js",
+        "/E-commerce/chunk-X637KRBR.js",
+        "/E-commerce/chunk-XCQAQCAC.js",
+        "/E-commerce/chunk-ZAWY5VAW.js",
+        "/E-commerce/chunk-ZPPSAGWG.js",
+        "/E-commerce/favicon.ico",
+        "/E-commerce/index.html",
+        "/E-commerce/main-SKJBX52L.js",
+        "/E-commerce/manifest.webmanifest",
+        "/E-commerce/polyfills-5CFQRCPP.js",
+        "/E-commerce/styles-AYSXZIGK.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [],
+      "patterns": []
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "api-freshness",
+      "patterns": [
+        "https:\\/\\/ecommerce\\.routemisr\\.com\\/api\\/v1\\/products",
+        "https:\\/\\/ecommerce\\.routemisr\\.com\\/api\\/v1\\/categories",
+        "https:\\/\\/ecommerce\\.routemisr\\.com\\/api\\/v1\\/brands"
+      ],
+      "strategy": "freshness",
+      "maxSize": 100,
+      "maxAge": 3600000,
+      "timeoutMs": 10000,
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "version": 1
+    },
+    {
+      "name": "api-performance",
+      "patterns": [
+        "https:\\/\\/ecommerce\\.routemisr\\.com\\/api\\/v1\\/cart",
+        "https:\\/\\/ecommerce\\.routemisr\\.com\\/api\\/v1\\/wishlist",
+        "https:\\/\\/ecommerce\\.routemisr\\.com\\/api\\/v1\\/orders"
+      ],
+      "strategy": "performance",
+      "maxSize": 100,
+      "maxAge": 86400000,
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "version": 1
+    }
+  ],
+  "hashTable": {
+    "/E-commerce/chunk-27GGRV5H.js": "342ff3e34787a4c4f65f0ab884548a4e19805742",
+    "/E-commerce/chunk-4CLCTAJ7.js": "6cdb544d58baffeddb11018aac3c5c4ebcd615a3",
+    "/E-commerce/chunk-4NUJ2GPD.js": "11630ce5c5c3abfd188f3940ce5d17dc98aa902f",
+    "/E-commerce/chunk-CB4T72DM.js": "770a49878d08fe401168fb031d392f45fec519c8",
+    "/E-commerce/chunk-DAJL6YW4.js": "2441490bcf4834bacf562c7ac6318a8a2d5e9049",
+    "/E-commerce/chunk-FBYABTKW.js": "cee8f5144426f87e87e1c0e2e5868246c4a81bd4",
+    "/E-commerce/chunk-FYC36DY6.js": "4e08195cd1478cbb3d6fd7f61468e54731d856cd",
+    "/E-commerce/chunk-GI4H7WC7.js": "f5285e7c9bee15a005c5d686069c3b1bfc4d50d9",
+    "/E-commerce/chunk-I25B6CIZ.js": "ca730f1aaa4d99db5cce88ed85cb8b15db38db5f",
+    "/E-commerce/chunk-KECEMNIX.js": "b9f72eae2a66bf865db7f5dca48e01d70f7fcff5",
+    "/E-commerce/chunk-KV475ZU4.js": "891bb42523c8cf9a30d39a09ddd372edc77e22be",
+    "/E-commerce/chunk-KVCCP5O3.js": "6f9dd0bc505d54654b8a3d0dcf371bc1348734bd",
+    "/E-commerce/chunk-LFAQLRLE.js": "cd983e3be00ad20321bb67b4214fb58c851fae33",
+    "/E-commerce/chunk-N52SHHMC.js": "11d9230d8b8804becd99f127c026d31bf1e7f846",
+    "/E-commerce/chunk-POUEFXQ3.js": "a8f4e6cd097cd47970150cc23ea3ffb8a5edd4be",
+    "/E-commerce/chunk-QFZ4AOS7.js": "1c54effceebca2d3d0edcbe09bbe1e54a4d71437",
+    "/E-commerce/chunk-QN42XDZY.js": "45a3c5bd3e8b954b450e1f98a1add915b3f41b91",
+    "/E-commerce/chunk-QPN4RVII.js": "ff5aec94b8e5890b8a5153fa8c33a9e3facc1f0b",
+    "/E-commerce/chunk-RPHOY667.js": "720eec3198a025b27a32500345f9b63915320364",
+    "/E-commerce/chunk-TDJVCFA4.js": "16dc858f2041aa2455ab457d637b5c40967df99d",
+    "/E-commerce/chunk-UKFLEXK6.js": "31e980a2a4a2fc0d918b8c6c657a4f8f187acf6e",
+    "/E-commerce/chunk-UM5UWORL.js": "a00642a115b67b4d52e1568fe623922c1756b0cc",
+    "/E-commerce/chunk-VFVGFIQX.js": "5c6f805d204ba00383bd4e93e4eb24f809dc4bcc",
+    "/E-commerce/chunk-VHKTQPLQ.js": "a1fab8c1ab9499da3efa5974e47b8b8d82dd63ef",
+    "/E-commerce/chunk-VLLZMJZF.js": "3c78add784d107a1c1008a477ae10281896f819b",
+    "/E-commerce/chunk-WG3AXEBM.js": "e16ee5bb936896a22d753c0e62ca5a93eb99b020",
+    "/E-commerce/chunk-WM3IMCLR.js": "15b0d605714e146b0a8832ca3e484ffa53cee2d9",
+    "/E-commerce/chunk-X637KRBR.js": "499e2a3cd1603675ad2ea83c50eee4b554de4847",
+    "/E-commerce/chunk-XCQAQCAC.js": "d3efc963df7e8da41dd08016b831a000aec2acaa",
+    "/E-commerce/chunk-ZAWY5VAW.js": "7855f8feb813fc9cef57b4bba6ff8e7be72a73dc",
+    "/E-commerce/chunk-ZPPSAGWG.js": "88421e3bbd1a19ccfa6d4d688f4d397513a1ee1a",
+    "/E-commerce/favicon.ico": "9c39f434fe1261f68c5e3eefdf734630d99c5670",
+    "/E-commerce/index.html": "0766367577b4b7b1d089fb108551a6c86b817e64",
+    "/E-commerce/main-SKJBX52L.js": "de41b4e7b177272aa957ce257cf4facf53acafe3",
+    "/E-commerce/manifest.webmanifest": "74cf491f2b0a157d8b7c05feb24147a5bb4a9a7f",
+    "/E-commerce/polyfills-5CFQRCPP.js": "f2241e9a25858f895ce299d15f6f22e849e2fd72",
+    "/E-commerce/styles-AYSXZIGK.css": "5ea31d8b6a100618f3ea8d0d2aed6dbdd08c7f0a"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}
