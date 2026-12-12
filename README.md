@@ -15,6 +15,14 @@ password: Demo12345
 
 > The demo is a portfolio project, not a real shop. No payment is taken and no order is fulfilled.
 
+## Screenshots
+
+Captured from the live site.
+
+![Home page](docs/screenshots/home.png)
+
+![Product catalogue](docs/screenshots/products.png)
+
 ## What it does
 
 - **Catalogue** — 50+ products from the API, server-side search, pagination, loading states.
