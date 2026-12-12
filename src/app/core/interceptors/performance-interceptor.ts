@@ -14,11 +14,17 @@ export const performanceInterceptor: HttpInterceptorFn = (req, next): Observable
     return next(req);
   }
 
+  // Never cache per-user or mutable endpoints: a cached empty cart would hide a fresh add.
+  const noCachePaths = ['/cart', '/orders', '/auth', '/wishlist'];
+  const isCacheable = req.method === 'GET'
+    && !req.headers.get('skip-cache')
+    && !noCachePaths.some(path => req.url.includes(path));
+
   const startTime = performance.now();
   const cacheKey = cachingService.generateApiKey(req.url, req.body);
 
   // Check cache first for GET requests
-  if (req.method === 'GET' && !req.headers.get('skip-cache')) {
+  if (isCacheable) {
     const cachedData = cachingService.get(cacheKey);
     if (cachedData) {
       console.log(`Cache hit for ${req.url}`);
@@ -35,7 +41,7 @@ export const performanceInterceptor: HttpInterceptorFn = (req, next): Observable
       performanceService.measureApiCall(req.url, startTime, endTime);
 
       // Cache successful GET responses
-      if (req.method === 'GET' && response && !req.headers.get('skip-cache')) {
+      if (isCacheable && response) {
         const ttl = getCacheTTL(req.url);
         cachingService.set(cacheKey, response, ttl);
       }
