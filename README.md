@@ -23,13 +23,20 @@ Captured from the live site.
 
 ![Product catalogue](docs/screenshots/products.png)
 
+![Checkout: delivery step](docs/screenshots/checkout-delivery.png)
+
+![Checkout: payment step](docs/screenshots/checkout-payment.png)
+
+![Order confirmation](docs/screenshots/order-confirmation.png)
+
 ## What it does
 
 - **Catalogue** — 50+ products from the API, server-side search, pagination, loading states.
 - **Product page** — gallery, rating, stock, description, add to cart, save to wishlist.
 - **Cart** — quantity control, line totals, order summary.
-- **Checkout** — delivery address form with validation, card or cash on delivery.
-- **Orders** — order history with payment status.
+- **Checkout** — three steps: delivery address, payment method, review and confirm.
+- **Orders** — order confirmation screen and order history with payment status
+  (paid, cash on delivery, failed).
 - **Auth** — register, log in, forgot password, reset code, reset password.
 - **UI** — responsive layout, dark mode, accessible focus states, PWA manifest and service worker.
 
@@ -87,11 +94,29 @@ npm run build -- --base-href /E-commerce/
 cp dist/e-commerce/browser/index.html dist/e-commerce/browser/404.html   # SPA fallback
 ```
 
+## Payments: what is real and what is not
+
+Please read this before assuming the checkout charges cards.
+
+| Part | Status |
+| --- | --- |
+| Cash on delivery | **Real.** The order is created through the API and appears in order history as unpaid cash. |
+| Card form and payment states | **Mock, clearly labelled in the UI.** No card is charged. |
+| Paymob integration shape | **Written, not connected.** `core/services/payments/payment.service.ts` follows Paymob's Accept API (auth token, order, payment key, iframe, callback) and switches to `paymob-sandbox` mode when credentials are configured. With none configured it runs the mock, which returns the same intent and outcome objects, with deterministic test cards: `5123 4567 8901 2346` succeeds, any number ending `0000` fails. |
+
+What going live needs, in order:
+
+1. A Paymob (or Kashier) merchant account, with the API key, integration ID and iframe ID held on a
+   server, never in this bundle.
+2. A small backend to create the order and payment key and to receive Paymob's callback, verify its
+   HMAC, and mark the order paid. A browser-only app cannot verify that callback, so the paid state
+   cannot be trusted from the front end alone.
+3. Order status stored server-side rather than in the app's local record.
+
 ## Roadmap
 
-- Card payments through an Egyptian gateway (Paymob or Kashier) in test mode, with cash on
-  delivery kept alongside it.
-- Order confirmation screen and richer order statuses.
+- A backend for payment callbacks so the card flow can leave test mode.
+- Automated tests.
 
 ## License
 
