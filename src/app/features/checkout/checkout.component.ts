@@ -1,124 +1,129 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
-import { InputComponent } from "../../shared/components/input/input.component";
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { InputComponent } from '../../shared/components/input/input.component';
 import { CartService } from '../../shared/components/card/servies/cart.service';
-import { CheckoutResponse } from '../cart/models/cart.interface';
+import { PaymentService, PaymentIntent, PaymentMethod } from '../../core/services/payments/payment.service';
+import { PaymentRecordService } from '../../core/services/payments/payment-record.service';
 
 @Component({
   selector: 'app-checkout',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, InputComponent],
+  imports: [CommonModule, ReactiveFormsModule, InputComponent, RouterLink],
   templateUrl: './checkout.component.html',
   styleUrls: ['./checkout.component.css'],
 })
 export class CheckoutComponent implements OnInit {
-  step = 2;
-id : string | null = null
+
+  step = 1;
+  id: string | null = null;
 
   checkOutForm!: FormGroup;
+  cardForm!: FormGroup;
+
+  method: PaymentMethod = 'card';
   isSubmitting = false;
   submitError = '';
+  failureMessage = '';
 
-  constructor(private fb: FormBuilder) {}
-  private readonly activatedRoute = inject(ActivatedRoute)
-  private readonly cartService = inject(CartService)
-  private readonly router = inject(Router)
+  readonly payment = inject(PaymentService);
+  readonly records = inject(PaymentRecordService);
+
+  private readonly fb = inject(FormBuilder);
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly cartService = inject(CartService);
+  private readonly router = inject(Router);
 
   ngOnInit(): void {
-    this.initForm();
-    this.getCartId();
-    this.setupStepProgression();
+    this.initForms();
+    this.id = this.activatedRoute.snapshot.paramMap.get('id');
+    if (!this.id) {
+      this.submitError = 'This checkout link is missing a cart. Go back to the cart and try again.';
+    }
   }
 
-getCartId():void{
-  this.activatedRoute.paramMap.subscribe({
-   next : (urlParms)=>{
+  initForms(): void {
+    this.checkOutForm = this.fb.group({
+      shippingAddress: this.fb.group({
+        details: ['', [Validators.required, Validators.minLength(6)]],
+        phone: ['', [Validators.required, Validators.pattern(/^01[0-9]{9}$/)]],
+        city: ['', [Validators.required, Validators.minLength(2)]],
+      }),
+    });
 
-     this.id =  urlParms.get('id')
+    this.cardForm = this.fb.group({
+      holder: ['', [Validators.required, Validators.minLength(3)]],
+      number: [this.payment.testCards.success, [Validators.required, Validators.minLength(15)]],
+      expiry: ['12/29', [Validators.required, Validators.pattern(/^(0[1-9]|1[0-2])\/\d{2}$/)]],
+      cvv: ['123', [Validators.required, Validators.pattern(/^\d{3,4}$/)]],
+    });
+  }
 
-   }
+  get address() { return this.checkOutForm.get('shippingAddress') as FormGroup; }
 
+  goToPayment(): void {
+    this.address.markAllAsTouched();
+    if (this.address.invalid) return;
+    this.step = 2;
+  }
 
+  goToReview(): void {
+    if (this.method === 'card') {
+      this.cardForm.markAllAsTouched();
+      if (this.cardForm.invalid) return;
+    }
+    this.step = 3;
+  }
 
+  placeOrder(): void {
+    if (!this.id || this.isSubmitting) return;
+    this.submitError = '';
+    this.failureMessage = '';
 
+    if (this.method === 'cash') {
+      this.createOrder('cash');
+      return;
+    }
 
-  })
-
-
-}
-
-
-submitForm(): void {
-  this.submitError = '';
-  if (this.checkOutForm.valid && this.id) {
     this.isSubmitting = true;
-    const returnUrl = window.location.origin;
-    this.cartService.checkOutSession(this.id, this.checkOutForm.value, returnUrl).subscribe({
+    let intent: PaymentIntent | null = null;
+
+    this.payment.createIntent(0).subscribe((created) => {
+      intent = created;
+      this.payment.confirm(created, this.cardForm.value).subscribe((outcome) => {
+        if (outcome.status === 'failed') {
+          this.isSubmitting = false;
+          this.failureMessage = outcome.message || 'The payment was declined.';
+          return;
+        }
+        this.createOrder('card', outcome.reference);
+      });
+    });
+  }
+
+  private createOrder(method: PaymentMethod, reference?: string): void {
+    if (!this.id) return;
+    this.isSubmitting = true;
+
+    this.cartService.createCashOrder(this.id, this.checkOutForm.value).subscribe({
       next: (res: any) => {
         this.isSubmitting = false;
-        if (res.status === "success") {
-          // open url stripe -- res.session_url
-          this.step = 4;
-          window.open(res.session_url, '_self');
-        }
+        const orderId = res?.data?._id || res?.data?.id || 'order';
+        this.records.save({
+          orderId,
+          status: method === 'cash' ? 'pending_cod' : 'paid',
+          method,
+          reference,
+          mode: this.payment.mode,
+          at: new Date().toISOString(),
+        });
+        this.router.navigate(['/order-confirmation', orderId]);
       },
       error: (err: any) => {
         this.isSubmitting = false;
-        this.submitError = err?.error?.message || 'Payment session failed. Please try again.';
-      }
+        this.submitError = err?.error?.message || 'We could not create the order. Please try again.';
+      },
     });
-  }
-}
-
-
-
-
-  // ✅ Initialize form
-  initForm(): void {
-    this.checkOutForm = this.fb.group({
-      shippingAddress: this.fb.group({
-        details: ['', [Validators.required, Validators.minLength(3)]],
-        phone: ['', [Validators.required, Validators.pattern(/^01[0-9]{9}$/)]],
-        city: ['', Validators.required],
-      }),
-    });
-  }
-
-  // ✅ Step navigation
-  goToStep(newStep: number): void {
-    this.step = newStep;
-  }
-
-  private setupStepProgression(): void {
-    const addressGroup = this.checkOutForm.get('shippingAddress');
-    addressGroup?.statusChanges.subscribe((status) => {
-      if (status === 'VALID') {
-        this.step = 3;
-      } else {
-        this.step = 2;
-      }
-    });
-  }
-
-  submitCash(): void {
-    this.submitError = '';
-    if (this.checkOutForm.valid && this.id) {
-      this.isSubmitting = true;
-      this.cartService.createCashOrder(this.id, this.checkOutForm.value).subscribe({
-        next: (res: any) => {
-          this.isSubmitting = false;
-          if (res.status === 'success') {
-            this.step = 4;
-            this.router.navigate(['/allorders']);
-          }
-        },
-        error: (err: any) => {
-          this.isSubmitting = false;
-          this.submitError = err?.error?.message || 'Cash order failed. Please try again.';
-        }
-      });
-    }
   }
 }

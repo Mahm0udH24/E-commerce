@@ -45,13 +45,7 @@
               #{{ order.id || order._id }}
             </p>
           </div>
-          <span
-            class="badge"
-            [class.!bg-rose-50]="!order.isPaid"
-            [class.!text-rose-700]="!order.isPaid"
-          >
-            {{ order.isPaid ? 'Paid' : 'Pending payment' }}
-          </span>
+          <span class="badge">{{ records.label(order.id || order._id, order.isPaid, order.paymentMethodType).text }}</span>
         </header>
 
         <div class="grid grid-cols-2 gap-3 px-5 py-4 text-sm sm:grid-cols-4">

@@ -1,0 +1,26 @@
+<section class="bg-white dark:bg-slate-950">
+  <div class="shell flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
+    <span class="grid h-16 w-16 place-items-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10">
+      <i class="fas fa-circle-check text-3xl"></i>
+    </span>
+
+    <h1 class="mt-5 text-3xl font-extrabold">Order placed</h1>
+    <p class="mt-2 max-w-md text-sm text-slate-500 dark:text-slate-400">
+      @if (paid) {
+        Payment went through and the order is confirmed. This was a test payment, so no money moved.
+      } @else {
+        Your order is confirmed. Pay the courier in cash when it arrives.
+      }
+    </p>
+
+    <p class="mt-5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm dark:border-slate-800 dark:bg-slate-900">
+      Order reference
+      <span class="ml-2 font-bold text-slate-900 dark:text-white">{{ orderId }}</span>
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a routerLink="/allorders" class="btn btn-primary">View my orders</a>
+      <a routerLink="/products" class="btn btn-secondary">Keep shopping</a>
+    </div>
+  </div>
+</section>

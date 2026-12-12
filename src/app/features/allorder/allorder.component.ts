@@ -3,6 +3,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { OrdersService } from '../../core/services/orders/orders.service';
 import { AuthService } from '../../core/auth/services/auth.service';
+import { PaymentRecordService } from '../../core/services/payments/payment-record.service';
 
 @Component({
   selector: 'app-allorder',
@@ -12,6 +13,7 @@ import { AuthService } from '../../core/auth/services/auth.service';
   styleUrl: './allorder.component.css'
 })
 export class AllorderComponent implements OnInit {
+  readonly records = inject(PaymentRecordService);
   private readonly ordersService = inject(OrdersService);
   private readonly authService = inject(AuthService);
 

@@ -1,98 +1,160 @@
-<section
-  class="bg-white p-10 my-14 md:w-2/3 lg:w-1/2 mx-auto shadow-2xl rounded-2xl border border-gray-100"
->
-  <!-- Stepper -->
-  <div class="flex items-center justify-between mb-8">
-    <ng-container *ngFor="let s of [1, 2, 3, 4]">
-      <div
-        class="flex flex-col items-center"
-        [ngClass]="{ 'text-emerald-600': step >= s, 'text-gray-400': step < s }"
-      >
-        <div
-          class="w-10 h-10 flex items-center justify-center rounded-full font-bold shadow-md"
-          [ngClass]="{
-            'bg-emerald-600 text-white': step >= s,
-            'border-2 border-gray-300 text-gray-500': step < s
-          }"
-        >
-          {{ s }}
-        </div>
-        <span class="mt-2 text-sm font-semibold">
-          {{
-            s === 1
-              ? "Cart"
-              : s === 2
-              ? "Address"
-              : s === 3
-              ? "Payment"
-              : "Confirm"
-          }}
-        </span>
+<section class="bg-slate-50 dark:bg-slate-950">
+  <div class="shell py-10 md:py-14">
+    <div class="mx-auto max-w-3xl">
+      <!-- Stepper -->
+      <ol class="mb-8 flex items-center gap-3 text-sm">
+        @for (s of [1,2,3]; track s) {
+          <li class="flex items-center gap-2">
+            <span
+              class="grid h-8 w-8 place-items-center rounded-full text-xs font-bold"
+              [class.bg-emerald-600]="step >= s"
+              [class.text-white]="step >= s"
+              [class.bg-white]="step < s"
+              [class.text-slate-400]="step < s"
+              [class.border]="step < s"
+              [class.border-slate-300]="step < s"
+            >{{ s }}</span>
+            <span class="font-semibold" [class.text-slate-900]="step >= s" [class.text-slate-400]="step < s">
+              {{ s === 1 ? 'Delivery' : s === 2 ? 'Payment' : 'Review' }}
+            </span>
+          </li>
+          @if (s < 3) {
+            <li class="h-px flex-1" [class.bg-emerald-500]="step > s" [class.bg-slate-200]="step <= s"></li>
+          }
+        }
+      </ol>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+        @if (submitError) {
+          <p class="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{{ submitError }}</p>
+        }
+
+        <!-- STEP 1: address -->
+        @if (step === 1) {
+          <h1 class="text-2xl font-extrabold">Where should we deliver?</h1>
+          <p class="mt-1 text-sm text-slate-500">We only use this address for this order.</p>
+
+          <form [formGroup]="checkOutForm" class="mt-6 space-y-5">
+            <app-input [element]="'text'" [control]="address.get('details')" [idInput]="'details'" [labelInput]="'Street address'"></app-input>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <app-input [control]="address.get('city')" [idInput]="'city'" [labelInput]="'City'"></app-input>
+              <app-input [control]="address.get('phone')" [idInput]="'phone'" [typeInput]="'tel'" [labelInput]="'Mobile number'"></app-input>
+            </div>
+          </form>
+
+          <div class="mt-7 flex justify-between">
+            <a routerLink="/cart" class="btn btn-ghost">Back to cart</a>
+            <button type="button" class="btn btn-primary" (click)="goToPayment()">Continue to payment</button>
+          </div>
+        }
+
+        <!-- STEP 2: payment -->
+        @if (step === 2) {
+          <h1 class="text-2xl font-extrabold">How would you like to pay?</h1>
+          <p class="mt-1 text-sm text-slate-500">Card payments run in test mode. No money moves.</p>
+
+          <div class="mt-6 grid gap-3">
+            <button
+              type="button"
+              (click)="method = 'card'"
+              class="flex items-start gap-3 rounded-xl border p-4 text-left transition"
+              [class.border-emerald-500]="method === 'card'"
+              [class.bg-emerald-50]="method === 'card'"
+              [class.border-slate-200]="method !== 'card'"
+            >
+              <i class="fas fa-credit-card mt-0.5 text-emerald-600"></i>
+              <span>
+                <span class="block text-sm font-bold text-slate-900 dark:text-white">Card</span>
+                <span class="block text-xs text-slate-500">Visa or Mastercard, through the Paymob test environment</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              (click)="method = 'cash'"
+              class="flex items-start gap-3 rounded-xl border p-4 text-left transition"
+              [class.border-emerald-500]="method === 'cash'"
+              [class.bg-emerald-50]="method === 'cash'"
+              [class.border-slate-200]="method !== 'cash'"
+            >
+              <i class="fas fa-money-bill-wave mt-0.5 text-emerald-600"></i>
+              <span>
+                <span class="block text-sm font-bold text-slate-900 dark:text-white">Cash on delivery</span>
+                <span class="block text-xs text-slate-500">Pay the courier when the order arrives</span>
+              </span>
+            </button>
+          </div>
+
+          @if (method === 'card') {
+            <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
+              <p class="m-0 font-bold">Test mode</p>
+              <p class="mt-1 mb-0">
+                No real charge. This is a mock of Paymob's payment-key and iframe flow, because the
+                live integration needs a merchant account and a server to verify the callback.
+                Use {{ payment.testCards.success }} to succeed, or any number ending in 0000 to fail.
+              </p>
+            </div>
+
+            <form [formGroup]="cardForm" class="mt-5 grid gap-4 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <app-input [control]="cardForm.get('holder')" [idInput]="'holder'" [labelInput]="'Name on card'"></app-input>
+              </div>
+              <div class="sm:col-span-2">
+                <app-input [control]="cardForm.get('number')" [idInput]="'cardNumber'" [labelInput]="'Card number'"></app-input>
+              </div>
+              <app-input [control]="cardForm.get('expiry')" [idInput]="'expiry'" [labelInput]="'Expiry (MM/YY)'"></app-input>
+              <app-input [control]="cardForm.get('cvv')" [idInput]="'cvv'" [labelInput]="'CVV'"></app-input>
+            </form>
+          }
+
+          @if (failureMessage) {
+            <p class="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+              <i class="fas fa-circle-exclamation mr-1"></i>{{ failureMessage }}
+            </p>
+          }
+
+          <div class="mt-7 flex justify-between">
+            <button type="button" class="btn btn-ghost" (click)="step = 1">Back</button>
+            <button type="button" class="btn btn-primary" (click)="goToReview()">Review order</button>
+          </div>
+        }
+
+        <!-- STEP 3: review -->
+        @if (step === 3) {
+          <h1 class="text-2xl font-extrabold">Check your order</h1>
+          <p class="mt-1 text-sm text-slate-500">Nothing is charged until you confirm.</p>
+
+          <dl class="mt-6 space-y-3 text-sm">
+            <div class="flex justify-between gap-4 border-b border-slate-200 pb-3 dark:border-slate-800">
+              <dt class="text-slate-500">Deliver to</dt>
+              <dd class="m-0 text-right font-semibold text-slate-900 dark:text-white">
+                {{ address.get('details')?.value }}, {{ address.get('city')?.value }}<br />
+                <span class="font-normal text-slate-500">{{ address.get('phone')?.value }}</span>
+              </dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-slate-200 pb-3 dark:border-slate-800">
+              <dt class="text-slate-500">Payment</dt>
+              <dd class="m-0 text-right font-semibold text-slate-900 dark:text-white">
+                {{ method === 'card' ? 'Card (test mode)' : 'Cash on delivery' }}
+                @if (method === 'card') {
+                  <span class="block font-normal text-slate-500">ending {{ cardForm.get('number')?.value }}</span>
+                }
+              </dd>
+            </div>
+          </dl>
+
+          <div class="mt-7 flex justify-between">
+            <button type="button" class="btn btn-ghost" (click)="step = 2" [disabled]="isSubmitting">Back</button>
+            <button type="button" class="btn btn-primary px-6" (click)="placeOrder()" [disabled]="isSubmitting">
+              @if (isSubmitting) {
+                <i class="fas fa-spinner animate-spin"></i> Processing...
+              } @else {
+                {{ method === 'card' ? 'Pay now' : 'Place order' }}
+              }
+            </button>
+          </div>
+        }
       </div>
-
-      <!-- الخطوط بين الخطوات -->
-      <div
-        *ngIf="s < 4"
-        class="flex-1 h-1 mx-2"
-        [ngClass]="{ 'bg-emerald-500': step > s, 'bg-gray-300': step <= s }"
-      ></div>
-    </ng-container>
-  </div>
-
-  <!-- Title -->
-  <h1 class="text-center text-4xl font-bold my-6 text-emerald-600">
-    🛒 Checkout
-  </h1>
-
-  <!-- Form -->
-  <form [formGroup]="checkOutForm" (ngSubmit)="submitForm()" class="space-y-6">
-    <div *ngIf="!id" class="p-3 rounded bg-yellow-50 text-yellow-800">Missing cart id. Please return to cart and try again.</div>
-    <div *ngIf="submitError" class="p-3 rounded bg-red-50 text-red-800">{{ submitError }}</div>
-    <app-input
-      [element]="'text'"
-      [control]="checkOutForm.get('shippingAddress')?.get('details')"
-      [idInput]="'details'"
-      [labelInput]="'Address Details'"
-    >
-    </app-input>
-
-    <app-input
-      [element]="'input'"
-      [control]="checkOutForm.get('shippingAddress')?.get('phone')"
-      [idInput]="'phone'"
-      [labelInput]="'Phone Number'"
-      [typeInput]="'tel'"
-    >
-    </app-input>
-
-    <app-input
-      [element]="'text'"
-      [control]="checkOutForm.get('shippingAddress')?.get('city')"
-      [idInput]="'city'"
-      [labelInput]="'City'"
-    >
-    </app-input>
-
-    <!-- Payment Buttons -->
-    <div
-      class="flex flex-col md:flex-row items-center justify-between gap-4 pt-6"
-    >
-      <button
-        type="submit"
-        class="w-full md:w-1/2 px-6 py-3 text-white font-semibold bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-md transition-all duration-300 ease-in-out transform hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
-        [disabled]="checkOutForm.invalid || !id || isSubmitting"
-      >
-        {{ isSubmitting ? 'Processing...' : '💳 Pay by Visa' }}
-      </button>
-
-      <button
-        type="button"
-        class="w-full md:w-1/2 px-6 py-3 text-gray-800 font-semibold bg-gray-100 hover:bg-gray-200 rounded-xl shadow-md transition-all duration-300 ease-in-out transform hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
-        [disabled]="checkOutForm.invalid || !id || isSubmitting"
-        (click)="submitCash()"
-      >
-        {{ isSubmitting ? 'Processing...' : '💵 Pay by Cash' }}
-      </button>
     </div>
-  </form>
+  </div>
 </section>

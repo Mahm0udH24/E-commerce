@@ -31,7 +31,8 @@ export const routes: Routes = [
       { path: 'cart', loadComponent: () => import('./features/cart/cart.component').then(m => m.CartComponent), title: 'Cart — FreshCart' },
       { path: 'wishlist', loadComponent: () => import('./features/wishlist/wishlist.component').then(m => m.WishlistComponent), title: 'Wishlist — FreshCart' },
       { path: 'allorders', loadComponent: () => import('./features/allorder/allorder.component').then(m => m.AllorderComponent), title: 'My orders — FreshCart' },
-      { path: 'checkout/:id', loadComponent: () => import('./features/checkout/checkout.component').then(m => m.CheckoutComponent), title: 'Checkout — FreshCart' }
+      { path: 'checkout/:id', loadComponent: () => import('./features/checkout/checkout.component').then(m => m.CheckoutComponent), title: 'Checkout — FreshCart' },
+      { path: 'order-confirmation/:id', loadComponent: () => import('./features/order-confirmation/order-confirmation.component').then(m => m.OrderConfirmationComponent), title: 'Order placed — FreshCart' }
     ]
   },
 
